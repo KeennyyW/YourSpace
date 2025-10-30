@@ -69,11 +69,11 @@ foreach ($idList as $id) {
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Music</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Film</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Art</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Games</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Books</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -87,7 +87,7 @@ foreach ($idList as $id) {
 
         <main class="container my-5 border border-secondary rounded-3 p-4">
                 <div class="d-flex justify-content-center ">
-                    <img src="https://placehold.co/820x312" alt="example image" class="rounded-3">
+                    <img src="https://placehold.co/820x312" alt="example image" class="rounded-3" style="width: 80%;">
                 </div>
 
             <div class="container my-4">

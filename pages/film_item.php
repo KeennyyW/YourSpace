@@ -1,3 +1,27 @@
+<!-- 
+
+<?php
+require_once('vendor/autoload.php');
+
+$client = new \GuzzleHttp\Client();
+
+$moveID  = 603;
+
+$response = $client->request('GET', 'https://api.themoviedb.org/3/movie/'+$moveID+'?language=en-US', [
+  'headers' => [
+    'Authorization' => 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3M2M5NzNiYWFkZTZlNTc3YjUzYjMxZDViMmEwODVjYSIsIm5iZiI6MTc2MTg2Mzk2MS4wMjksInN1YiI6IjY5MDNlOTE5MDYzZTdjOWVlOGZhYTBjZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.J3u6wEzOKVat4mehX9F_D4SLb1zjKoabnh688yWrYXU',
+    'accept' => 'application/json',
+  ],
+]);
+
+
+
+echo $response->getBody();
+?> -->
+
+// I dont really know what API to use 
+
+
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
   <head>
@@ -22,11 +46,11 @@
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Music</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Film</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Art</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Games</a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html">Books</a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -135,6 +159,11 @@
                         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae faci
                         lis, consequatur cumque est enim, error modi dolorum suscipit eaque, prov
                         ident dolore minima non necessitatibus. Iusto natus sint praesentium asperiores alias!
+
+
+
+
+                        <?= htmlspecialchars($response) ?>
                     </h4>
             </div>
         </main>
