@@ -1,3 +1,37 @@
+
+<?php
+require 'spotifyAPI.php';
+
+$albumId = $_GET['id'] ?? null;
+
+// get album via the album endpoint 
+
+$q = $_GET['id'] ?? $albumId;
+$data = spotify_get("albums/" . urlencode($albumId));
+
+
+$coverUrl = $data['images'][0]['url'];
+$artistName = $data['artists'][0]['name'];
+$albumName = $data['name'];
+
+
+$tracks = [];
+
+foreach ($data['tracks']['items'] as $track) {
+    $tracks[] = $track['name'];
+}
+
+
+// doesnt work yet
+
+// foreach ($album['tracks']['items'] as $track) {
+
+//     $albumTrack = $track['name'];
+// }
+
+?>
+
+
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
   <head>
@@ -40,14 +74,15 @@
 
         <main class="container my-5 border border-secondary rounded-3 p-4">
                 <div class="d-flex justify-content-center ">
-                    <img src="https://placehold.co/600x600" alt="example image" class="rounded-3">
+                    <img src="<?= htmlspecialchars($coverUrl) ?>" alt="example image" class="rounded-3">
                 </div>
 
             <div class="container my-4">
                 <div class="row">
                     <div class="col">
                         <div class="border rounded-3 d-flex justify-content-center align-items-center">
-                            <h1>Album Name</h1>
+                            <h1><?= htmlspecialchars($albumName) ?></h1>
+                            
                         </div>
                     </div>
                     
@@ -58,7 +93,7 @@
                 <div class="row">
                     <div class="col">
                         <div class="border rounded-3 d-flex justify-content-center align-items-center">
-                            <h1>Album Artist</h1>
+                            <h1><?= htmlspecialchars($artistName)?></h1>
                         </div>
                     </div>
                     
@@ -131,18 +166,13 @@
                 <div class="container-lg border rounded-3 d-flex justify-content-center align-items-center">
                     <div class="card my-4" style="width: 50rem;">
                         <div class="card-header">
-                            (Album Name) Songs
+                            <h3><?= htmlspecialchars($albumName) ?> Song List</h1>
                         </div>
                         <ul class="list-group list-group-flush">
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
-                            <li class="list-group-item">Song 1</li>
+                            
+                            <?php foreach ($tracks as $trackName): ?>
+                                <li class="list-group-item"><?= htmlspecialchars($trackName) ?></li>
+                            <?php endforeach; ?>
                         </ul>
                     </div>
             </div>
@@ -151,3 +181,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>
+
