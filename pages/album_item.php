@@ -1,6 +1,6 @@
 
 <?php
-require 'spotifyAPI.php';
+require 'API/spotifyAPI.php';
 
 $albumId = $_GET['id'] ?? null;
 
@@ -182,6 +182,11 @@ foreach ($data['tracks']['items'] as $track) {
             </div>
             <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/<?= htmlspecialchars($albumId)?>?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" class="my-4 "></iframe>
         </main>
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            <div class="container">
+                <small>&copy; 2025 YourSpace. All rights reserved.</small>
+            </div>
+        </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'spotifyAPI.php';
+require '../API/spotifyAPI.php';
 
 //database test 
 // $servername = "localhost";
@@ -41,7 +41,7 @@ $idArray = array(
   '4SZko61aMnmgvNhfhgTuD3',   
   '382ObEPsp2rxGrnsizN5TX',   
   '2ODvWsOgouMbaA5xf0RkJe',   
-    );
+  '1ATL5GLyefJaxhQzSPVrLX',  );
 
 
 $add_album_name = $_POST['album-name'] ?? null;
@@ -81,9 +81,9 @@ foreach ($idArray as $id) {
 
 
     $album[] = [
-        'id'     => $data['id'],
+        'id'     => $data['id'] ?? null,
         'name'   => $data['name'] ?? 'Album was not found',
-        'artist' => $data['artists'][0]['name'],
+        'artist' => $data['artists'][0]['name'] ?? 'Unknown',
         'cover'  => $data['images'][0]['url'] ?? 'https://ih1.redbubble.net/image.470264938.6561/raf,360x360,075,t,fafafa:ca443f4786.jpg',
     ];
 }
@@ -167,7 +167,10 @@ foreach ($idArray as $id) {
                     <?php foreach ($album as $albums): ?>
                     <div class="col">
                         <div class="card h-100 cardStyle">
+                            <?php if ($albums['id'] === null) : ?>
+                            <?php else : ?>
                         <a href="album_item.php?id=<?= htmlspecialchars($albums['id']) ?>">
+                            <?php endif; ?>
                             <img src="<?= htmlspecialchars($albums['cover']) ?>" class="card-img-top" alt="...">
                         </a>
                         <div class="card-body shadow ">
@@ -220,6 +223,11 @@ foreach ($idArray as $id) {
                             </div>
                     </div>
         </main>
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            <div class="container">
+                <small>&copy; 2025 YourSpace. All rights reserved.</small>
+            </div>
+        </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
