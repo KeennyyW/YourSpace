@@ -1,0 +1,26 @@
+main {
+  position: relative;
+  overflow: hidden;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.6);
+  z-index: 0;
+}
+
+main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cardStyle {
+  transition: transform 0.2s ease;
+}
+.cardStyle:hover {
+  transform: scale(1.025);
+}

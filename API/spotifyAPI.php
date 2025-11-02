@@ -3,7 +3,7 @@
 
 // get token from Spotify
 function spotify_get_token() {
-    // cache in static var so we don't request twice in one run
+    
     static $token = null;
     if ($token !== null) {
         return $token;

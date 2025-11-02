@@ -43,18 +43,28 @@ $idArray = array(
   '2ODvWsOgouMbaA5xf0RkJe',   
   '1ATL5GLyefJaxhQzSPVrLX',  );
 
+$list_title = "My Album List";
+$list_description = "Description";
+$coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
 
-$add_album_name = $_POST['album-name'] ?? null;
-$add_artist_name = $_POST['artist-name'] ?? null; 
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $add_album_name = $_POST['album-name'] ?? null;
+    $add_artist_name = $_POST['artist-name'] ?? null; 
 
-if ($add_album_name != '' || $add_album_name != '') {
+    $list_title = $_POST['list-title'] ?? "List Title";
+    $list_description = $_POST['list-discription'] ?? "Description";
+    $coverPath = file_upload();
     
-    // istead of an array, data will be saved to a database in the future
+        $album = [];
 
-    $idArray[] = getIdbyName($add_album_name, $add_artist_name);
+        if ($add_album_name != '' || $add_album_name != '') {
+        
+        // istead of an array, data will be saved to a database in the future
+
+        $idArray[] = getIdbyName($add_album_name, $add_artist_name);
+
     
-
-
+}
 
 }
 
@@ -69,11 +79,6 @@ function getIdbyName($albumName, $artistName) {
     }
 
 
-$idArray[] = $add_album_name;
-
-
-$album = [];
-
 foreach ($idArray as $id) {
     
     $data = spotify_get("albums/" . urlencode($id));
@@ -84,12 +89,42 @@ foreach ($idArray as $id) {
         'id'     => $data['id'] ?? null,
         'name'   => $data['name'] ?? 'Album was not found',
         'artist' => $data['artists'][0]['name'] ?? 'Unknown',
-        'cover'  => $data['images'][0]['url'] ?? 'https://ih1.redbubble.net/image.470264938.6561/raf,360x360,075,t,fafafa:ca443f4786.jpg',
+        'cover'  => $data['images'][0]['url'] ?? 'https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg',
     ];
 }
 
 
+function file_upload() {
 
+//     if (!isset($_FILES["list-cover"])) {
+//         die("There is no file to upload.");
+// }
+
+
+    $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
+
+    if ($filetemp !== null) {
+        $fileSize = filesize(filename: $filetemp);
+        $name = basename($_FILES['list-cover']['name']);
+        $dest = 'uploads/' . $name;
+    }
+    else {
+        $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
+    }
+    
+
+//     if ($fileSize > 3145728) { // 3 MB (1 byte * 1024 * 1024 * 3 (for 3 MB))
+//     die("The file is too large");
+// }
+
+
+    move_uploaded_file($filetemp, $dest);  
+    if ($filetemp === null) {
+        return null;
+    }
+    return $dest;
+}
+  
 
 ?>
 
@@ -105,9 +140,31 @@ foreach ($idArray as $id) {
     <style>
         .cardStyle {
         transition: transform 0.2s ease;
-}
+        }
         .cardStyle:hover {
             transform: scale(1.025);
+        }
+
+        /* Added pseudo-element blur */
+        main {
+          position: relative;
+          overflow: hidden;
+        }
+
+        main::before {
+          content: "";
+          position: absolute;
+          top: 0; right: 0; bottom: 0; left: 0;
+          background-image: url('<?= htmlspecialchars($coverPath) ?>');
+          background-size: cover;
+          background-position: center;
+          filter: blur(20px) brightness(0.6);
+          z-index: 0;
+        }
+
+        main > * {
+          position: relative;
+          z-index: 1;
         }
     </style>
   </head>
@@ -142,21 +199,31 @@ foreach ($idArray as $id) {
             </div>
         </nav>
 
-        <main class="container my-5 border border-secondary rounded-3 p-4 shadow ">
-                <div class="d-flex justify-content-center h-312px w-820px">
-                    <img src="https://placehold.co/820x312" alt="example image" class="rounded-3 object-fit-fill " style="width: 80%;">
+        <main class="container my-5 border border-secondary rounded-3 p-4 shadow">
+        <div class="bg-blur" >
+            <div class="d-flex justify-content-center align-items-center my-4">
+                    <div class="position-relative overflow-hidden rounded-3" style="width:820px; height:312px;">
+                        <img src="<?= htmlspecialchars($coverPath) ?>" alt="cover" class="position-absolute top-50 start-50 translate-middle w-100 h-100 object-fit-cover">
+                    </div>
                 </div>
 
             <div class="container my-4">
                 <div class="row">
                     <div class="col">
-                        <div class="border rounded-3 d-flex justify-content-center align-items-center shadow ">
-                            <h1>List Titel</h1>
+                        <div class="border rounded-3 d-flex justify-content-center align-items-center shadow " style="backdrop-filter: blur(10px);">
+                            <h1><?= htmlspecialchars($list_title)?></h1>
+                            
+                        </div>
+                        
+                        <div class="d-flex justify-content-center align-items-center my-4" >
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
+                            Edit Info
+                            </button>
                         </div>
                     </div>
                     <div class="col">
-                    <div class="border rounded-3 p-4 shadow ">
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis sint eius vero odio eaque, delectus consequuntur praesentium deserunt, ad, enim reiciendis repellat accusantium optio unde autem consequatur sunt ea dolor!</p>
+                    <div class="border rounded-3 p-4 shadow " style="backdrop-filter: blur(10px);">
+                            <p><?= htmlspecialchars($list_description)?></p>
                         </div>
                     </div>
                 </div>
@@ -194,8 +261,53 @@ foreach ($idArray as $id) {
                     </div>
 
 
+                    
+                    
 
-                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    
+            </div>
+        </div>
+        </main>
+
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            <div class="container">
+                <small>&copy; 2025 YourSpace. All rights reserved.</small>
+            </div>
+        </footer>
+
+        <div class="modal fade" id="idModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Info</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" method="POST">
+                            <form action="lists.php" enctype="multipart/form-data" method="POST">
+                                <div>
+                                    <label for="list-discription" class="col-form-label"></label>
+                                    <input type="text" class="form-control" id="list-title" name="list-title">
+                                </div>
+                                <div>
+                                    <label for="list-discription" class="col-form-label"></label>
+                                    <textarea class="form-control" id="list-discription"" name="list-discription""></textarea>
+                                </div>
+                                <div>
+                                    <label for="list-cover" class="col-form-label"></label>
+                                    <input type="file" class="form-control" id="list-cover" name="list-cover">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </form>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                             <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
@@ -222,12 +334,6 @@ foreach ($idArray as $id) {
                                     </div>
                             </div>
                     </div>
-        </main>
-        <footer class="bg-dark text-white text-center py-3 mt-auto">
-            <div class="container">
-                <small>&copy; 2025 YourSpace. All rights reserved.</small>
-            </div>
-        </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>

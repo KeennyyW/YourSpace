@@ -1,6 +1,6 @@
 
 <?php
-require 'API/spotifyAPI.php';
+require '../API/spotifyAPI.php';
 
 $albumId = $_GET['id'] ?? null;
 
