@@ -1,10 +1,36 @@
 <?php
+session_start();
 require 'spotifyAPI.php';
+
+//database test 
+// $servername = "localhost";
+// $username = "username";
+// $password = "password";
+// $dbname = "yourspace";
+
+
+// $conn = new mysqli($servername, $username, $password, $dbname);
+
+// if ($conn->connect_error) {
+//   die("Connection failed: " . $conn->connect_error);
+// }
+
+// $sql = "INSERT INTO test_album_list (id, name, artist_name)
+// VALUES ('John', 'Doe', 'john@example.com')";
+
+// if ($conn->query($sql) === TRUE) {
+//   echo "New record created successfully";
+// } else {
+//   echo "Error: " . $sql . "<br>" . $conn->error;
+// }
 
 
 // random album IDs
-$idList = [
-  '674hSR0oJq5jQeVOmiVGbw',   
+
+
+// test ids
+$idArray = array(
+    '674hSR0oJq5jQeVOmiVGbw',   
   '4mwrMLVKo940qLFXEIef4w',   
   '0ETFjACtuP2ADo6LFhL6HN',   
   '4yP0hdKOZPNshxUOjY0cZj',   
@@ -15,23 +41,54 @@ $idList = [
   '4SZko61aMnmgvNhfhgTuD3',   
   '382ObEPsp2rxGrnsizN5TX',   
   '2ODvWsOgouMbaA5xf0RkJe',   
-  '1ATL5GLyefJaxhQzSPVrLX',   
-];
+    );
+
+
+$add_album_name = $_POST['album-name'] ?? null;
+$add_artist_name = $_POST['artist-name'] ?? null; 
+
+if ($add_album_name != '' || $add_album_name != '') {
+    
+    // istead of an array, data will be saved to a database in the future
+
+    $idArray[] = getIdbyName($add_album_name, $add_artist_name);
+    
+
+
+
+}
+
+
+function getIdbyName($albumName, $artistName) {
+    $query = urlencode($albumName . ' ' . $artistName);
+    $data = spotify_get("search?q=" . $query . "&type=album&limit=1");
+    
+    $album = $data['albums']['items'][0] ?? null;
+    return $album['id'] ?? null;
+    
+    }
+
+
+$idArray[] = $add_album_name;
+
+
 $album = [];
 
-foreach ($idList as $id) {
-    // direkt nach ID
+foreach ($idArray as $id) {
+    
     $data = spotify_get("albums/" . urlencode($id));
 
 
 
     $album[] = [
         'id'     => $data['id'],
-        'name'   => $data['name'],
-        'artist' => $data['artists'][0]['name'] ?? 'Unknown',
-        'cover'  => $data['images'][0]['url'] ?? 'https://placehold.co/200x200',
+        'name'   => $data['name'] ?? 'Album was not found',
+        'artist' => $data['artists'][0]['name'],
+        'cover'  => $data['images'][0]['url'] ?? 'https://ih1.redbubble.net/image.470264938.6561/raf,360x360,075,t,fafafa:ca443f4786.jpg',
     ];
 }
+
+
 
 
 ?>
@@ -85,20 +142,20 @@ foreach ($idList as $id) {
             </div>
         </nav>
 
-        <main class="container my-5 border border-secondary rounded-3 p-4">
-                <div class="d-flex justify-content-center ">
-                    <img src="https://placehold.co/820x312" alt="example image" class="rounded-3" style="width: 80%;">
+        <main class="container my-5 border border-secondary rounded-3 p-4 shadow ">
+                <div class="d-flex justify-content-center h-312px w-820px">
+                    <img src="https://placehold.co/820x312" alt="example image" class="rounded-3 object-fit-fill " style="width: 80%;">
                 </div>
 
             <div class="container my-4">
                 <div class="row">
                     <div class="col">
-                        <div class="border rounded-3 d-flex justify-content-center align-items-center">
+                        <div class="border rounded-3 d-flex justify-content-center align-items-center shadow ">
                             <h1>List Titel</h1>
                         </div>
                     </div>
                     <div class="col">
-                    <div class="border rounded-3 p-4">
+                    <div class="border rounded-3 p-4 shadow ">
                             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis sint eius vero odio eaque, delectus consequuntur praesentium deserunt, ad, enim reiciendis repellat accusantium optio unde autem consequatur sunt ea dolor!</p>
                         </div>
                     </div>
@@ -106,20 +163,61 @@ foreach ($idList as $id) {
             </div>
 
             <div>
-                <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
                     <?php foreach ($album as $albums): ?>
                     <div class="col">
                         <div class="card h-100 cardStyle">
                         <a href="album_item.php?id=<?= htmlspecialchars($albums['id']) ?>">
                             <img src="<?= htmlspecialchars($albums['cover']) ?>" class="card-img-top" alt="...">
                         </a>
-                        <div class="card-body">
+                        <div class="card-body shadow ">
                             <h5 class="card-title"><?= htmlspecialchars($albums['name']) ?></h5>
                             <p class="card-text"><?= htmlspecialchars($albums['artist']) ?></p>
                         </div>
                         </div>
                     </div>
                     <?php endforeach; ?>
+
+                    <div class="col">
+                        <div class="card h-100 cardStyle d-flex align-items-center justify-content-center">
+
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            Add Album
+                            </button>
+                            </a>
+                        </div>
+                    </div>
+
+                    </div>
+
+
+
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Paste Album name and Artist name</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form action="lists.php" method="POST"> 
+                                            <div class="mb-3">
+                                                <label for="recipient-name" class="col-form-label">Album Name</label>
+                                                <input type="text" class="form-control" id="album-name1" name="album-name">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="message-text" class="col-form-label">Artist Name</label>
+                                                <input type="text" class="form-control" id="artist-name1" name="artist-name">
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-primary">Save</button>
+                                            </div>
+                                            </form>
+                                        </div>
+                                        
+                                    </div>
+                            </div>
                     </div>
         </main>
 

@@ -75,7 +75,7 @@ foreach ($data['tracks']['items'] as $track) {
         <main class="container my-5 border border-secondary rounded-3 p-4">
             <div class="container my-4">
                 <div class="d-flex justify-content-center ">
-                    <img src="<?= htmlspecialchars($coverUrl) ?>" alt="example image" class="rounded-3" style="width: 60%;">
+                    <img src="<?= htmlspecialchars($coverUrl) ?>" alt="example image" class="rounded-3 shadow " style="width: 60%;">
                 </div>
             </div>
                 
@@ -178,7 +178,9 @@ foreach ($data['tracks']['items'] as $track) {
                             <?php endforeach; ?>
                         </ul>
                     </div>
+                    
             </div>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/<?= htmlspecialchars($albumId)?>?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" class="my-4 "></iframe>
         </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
