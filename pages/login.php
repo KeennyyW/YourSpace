@@ -31,22 +31,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $sql = "Select * from users where username='$username'";
 
   $result = mysqli_query($conn, $sql);
-  
+
   $num = mysqli_num_rows($result); 
 
+    if ($num > 0) {
 
-  if ($password1 == $password2) {
+      $hash = password_hash($password, PASSWORD_DEFAULT);
 
-
-    if ($num == 0) {
-
-      $hash = password_hash($password1, PASSWORD_DEFAULT);
-
-      $sql = "INSERT INTO `users` ( `username`, 
-                `password`) VALUES ('$username', 
-                '$hash')";
+      $sql = "Select password from users where username='$username'";
 
       $result = mysqli_query($conn, $sql);
+
+      $row = mysqli_fetch_assoc($result);
+      $databasehash = $row['password'];
+      
+      $num = mysqli_num_rows($result);
+
+      echo "$databasehash";
+     
+      
+
+      if (password_verify($password, $databasehash )) {
+        echo "super";
+      }
+      
+    
 
       if ($result) {
         echo "Passt";
@@ -58,10 +67,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     echo "Passwords must be the sanme";
   }
 
-  if ($num > 0) {
-    echo "username already exists";
-  }
-}
+  
+
 
 
 ?>
@@ -95,7 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <form method="POST" action="login.php" class="bg-body p-4 rounded-3 border border-secondary">
 
         <div class="mb-3">
-          <input type="email" class="form-control rounded" id="username" name="username" placeholder="Usermame">
+          <input type="text" class="form-control rounded" id="username" name="username" placeholder="Usermame">
         </div>
 
         <div class="mb-3">
@@ -110,9 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </p>
       </form>
     </div>
-    <?= if ($password1 == $password2) {
-        echo "password must be the same"
-    }
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>
