@@ -1,3 +1,72 @@
+
+<?php
+  $servername = "localhost:3306";
+  $username = "root";
+  $password = "";
+
+  $database = "yourspace";
+
+  // Create connection
+  $conn = mysqli_connect($servername, $username, $password, $database);
+
+  // Check connection
+  if (!$conn)
+  {   
+    die("Connection failed: " . mysqli_connect_error($conn));
+  }
+  else
+  {
+    echo "Connected successfully";
+  }
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+
+  $username = $_POST["username"];
+  $email = $_POST["email"];
+  $password1 = $_POST["password1"];
+  $password2 = $_POST["password2"];
+
+  $sql = "Select * from users where username='$username'";
+
+  $result = mysqli_query($conn, $sql);
+  
+  $num = mysqli_num_rows($result); 
+
+
+  if ($password1 == $password2) {
+
+
+    if ($num == 0) {
+
+      $hash = password_hash($password1, PASSWORD_DEFAULT);
+
+      $sql = "INSERT INTO `users` ( `username`, `email`,
+                `password`) VALUES ('$username', '$email',
+                '$hash')";
+
+      $result = mysqli_query($conn, $sql);
+
+      if ($result) {
+        echo "Passt";
+      }
+    }
+
+  }
+  else {
+    echo "Passwords must be the sanme";
+  }
+
+  if ($num > 0) {
+    echo "username already exists";
+  }
+}
+
+
+?>
+
+
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
   <head>
@@ -23,7 +92,7 @@
 
 
     <div class="container" style="max-width: 400px;">
-      <form method="POST" action="signup" class="bg-body p-4 rounded-3 border border-secondary">
+      <form method="POST" action="signup.php" class="bg-body p-4 rounded-3 border border-secondary">
         <div class="mb-3">
           <input type="text" class="form-control rounded" id="username" name="username" placeholder="Username">
         </div>
@@ -33,7 +102,7 @@
         </div>
 
         <div class="mb-3">
-          <input type="password" class="form-control rounded" id="password1" name="password" placeholder="Password">
+          <input type="password" class="form-control rounded" id="password1" name="password1" placeholder="Password">
         </div>
 
         <div class="mb-4">
@@ -47,6 +116,7 @@
           <a href="" class="text-primary text-decoration-none">Sign in</a>
         </p>
       </form>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
