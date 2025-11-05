@@ -10,7 +10,7 @@
   <body>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
-                <a href="signup.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <a href="login.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNav"
@@ -260,6 +260,11 @@
 
             </div>
         </main>
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            <div class="container">
+                <small>&copy; 2025 YourSpace. All rights reserved.</small>
+            </div>
+        </footer>
                 
         
         

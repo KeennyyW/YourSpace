@@ -1,24 +1,8 @@
 
 <?php
-  $servername = "localhost:3306";
-  $username = "root";
-  $password = "";
+require '../DB/db_connect.php';
 
-  $database = "yourspace";
-
-  // Create connection
-  $conn = mysqli_connect($servername, $username, $password, $database);
-
-  // Check connection
-  if (!$conn)
-  {   
-    die("Connection failed: " . mysqli_connect_error($conn));
-  }
-  else
-  {
-    echo "Connected successfully";
-  }
-
+$conn = connect_local();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -113,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <p class="text-center text-secondary small mb-0">
           Already have an account?
-          <a href="" class="text-primary text-decoration-none">Sign in</a>
+          <a href="login.php" class="text-primary text-decoration-none">Log In</a>
         </p>
       </form>
 

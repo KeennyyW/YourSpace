@@ -1,31 +1,45 @@
 <?php
 session_start();
 require '../API/spotifyAPI.php';
-
-//database test 
-// $servername = "localhost";
-// $username = "username";
-// $password = "password";
-// $dbname = "yourspace";
+require '../DB/db_connect.php';
 
 
-// $conn = new mysqli($servername, $username, $password, $dbname);
+$conn = connect_local();
 
-// if ($conn->connect_error) {
-//   die("Connection failed: " . $conn->connect_error);
-// }
+if (isset($_SESSION['username'])) {
+    $username = $_SESSION["username"];
+    $email = $_SESSION["email"];
 
-// $sql = "INSERT INTO test_album_list (id, name, artist_name)
-// VALUES ('John', 'Doe', 'john@example.com')";
+    // dummy data
+    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
+    $title = "Test_Title";
+    $description = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+    
 
-// if ($conn->query($sql) === TRUE) {
-//   echo "New record created successfully";
-// } else {
-//   echo "Error: " . $sql . "<br>" . $conn->error;
-// }
+    $is_logged_in = True;
 
 
-// random album IDs
+    $sql = "INSERT INTO user_album_list (banner_image, title, description)
+        VALUES ('$banner_image', '$title', '$description')";
+
+    //$result = mysqli_query($conn, $sql);    
+    
+    // if ($result) {
+    //     echo"passt";
+    // }
+
+    // $sql = "Select user_id from users where username='$username'";
+    $list_title = $title;
+    $list_description = $description;
+    $coverPath = $banner_image;
+
+}
+else {
+    $list_title = "My Album List";
+    $list_description = "Description";
+    $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg"; 
+}
+
 
 
 // test ids
@@ -42,10 +56,6 @@ $idArray = array(
   '382ObEPsp2rxGrnsizN5TX',   
   '2ODvWsOgouMbaA5xf0RkJe',   
   '1ATL5GLyefJaxhQzSPVrLX',  );
-
-$list_title = "My Album List";
-$list_description = "Description";
-$coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $add_album_name = $_POST['album-name'] ?? null;
@@ -171,7 +181,11 @@ function file_upload() {
   <body>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
-                <a href="login.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <?php if (!$is_logged_in): ?>
+                <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <?php else: ?>
+                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
+                <?php endif; ?>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNav"
