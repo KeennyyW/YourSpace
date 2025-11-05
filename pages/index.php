@@ -1,3 +1,25 @@
+<?php 
+
+
+if (isset($_SESSION[''])) {
+    $username = $_SESSION["username"];
+    $email = $_SESSION["email"];
+
+    // dummy data
+    
+
+    $is_logged_in = True;
+    }
+    else {
+    $is_logged_in = False;
+    }
+
+    
+?>
+
+
+
+
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
   <head>
@@ -10,7 +32,11 @@
   <body>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
-                <a href="login.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <?php if ($is_logged_in): ?>
+                <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <?php else: ?>
+                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
+                <?php endif; ?>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNav"

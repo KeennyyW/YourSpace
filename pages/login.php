@@ -44,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['email'] = $email;
         $_SESSION['user_id'] = $user_id;
 
-        header( "location:lists.php");
+        header( "location:index.php");
       }
       else {
         $wrongpassword = True;

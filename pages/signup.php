@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $result = mysqli_query($conn, $sql);
 
       if ($result) {
-        echo "Passt";
+        $sign_up_check = True;
       }
     }
 
@@ -102,6 +102,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       </form>
 
     </div>
+
+    <?php if ($sign_up_check === True) : ?>
+    <div class="alert alert-success my-4" role="alert">
+      Account was created!
+    </div>
+    <?php else : ?>
+    
+    <?php endif; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
