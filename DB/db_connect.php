@@ -31,5 +31,7 @@ function connect_host() {
     if ($conn->connect_error) die('Connect failed: ' . $conn->connect_error);
     echo "Connected.";
 
+    return $conn;
+
 
 }

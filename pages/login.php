@@ -1,7 +1,9 @@
 
 <?php
-require '../DB/db_connect.php';
 session_start();
+require '../DB/db_connect.php';
+
+
 
 $conn = connect_local();
 $wrongpassword = False; 
@@ -23,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       $hash = password_hash($password, PASSWORD_DEFAULT);
 
-      $sql = "Select password, email from users where username='$username'";
+      $sql = "Select * from users where username='$username'";
 
     
       $result = mysqli_query($conn, $sql);

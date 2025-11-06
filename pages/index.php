@@ -1,18 +1,43 @@
 <?php 
+session_abort();
+session_start();
+require '../DB/db_connect.php';
+$conn = connect_local();
 
 
-if (isset($_SESSION[''])) {
+if (isset($_SESSION['username'])) {
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
+    $user_id = $_SESSION["user_id"];
 
     // dummy data
     
+    echo $username;
+    echo $user_id;
+
+    //$sql = "INSERT INTO `user_to_lists` (`user_id`) VALUES ('$user_id')";
+
+    // error handling function machen
+
+    function get_user_lists($user_id) {
+        $sql = "Select list_id from user_to_lists where user_id='$user_id'";
+        $result = mysqli_query($conn, $sql);
+        $data = mysqli_fetch_assoc($result);
+
+        $lists = data["list_id"];
+        return $lists;
+    }
+    
+    //$data = mysqli_fetch_assoc($result);
+
+    //echo data["list_id"];
 
     $is_logged_in = True;
     }
     else {
-    $is_logged_in = False;
+        $is_logged_in = False;
     }
+    
 
     
 ?>
@@ -33,9 +58,9 @@ if (isset($_SESSION[''])) {
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
                 <?php if ($is_logged_in): ?>
-                <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">See Profile</a>
                 <?php else: ?>
-                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
+                <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Login</a>
                 <?php endif; ?>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
