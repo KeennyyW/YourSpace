@@ -10,6 +10,7 @@ if (isset($_SESSION['username'])) {
     $email = $_SESSION["email"];
     $user_id = $_SESSION["user_id"];
 
+    
     // dummy data
     
     echo $username;
@@ -19,13 +20,24 @@ if (isset($_SESSION['username'])) {
 
     // error handling function machen
 
-    function get_user_lists($user_id) {
+    $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
+    $result = mysqli_query($conn, $sql);
+
+
+    function get_user_lists($user_id, $conn) {
         $sql = "Select list_id from user_to_lists where user_id='$user_id'";
         $result = mysqli_query($conn, $sql);
         $data = mysqli_fetch_assoc($result);
 
         $lists = data["list_id"];
+        echo $lists;
         return $lists;
+    }
+
+    //$lists = get_user_lists($user_id, $conn);
+
+    function get_list_data($lists, $conn) {
+        $sql = "select * from ";
     }
     
     //$data = mysqli_fetch_assoc($result);

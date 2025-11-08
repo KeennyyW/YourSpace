@@ -19,19 +19,19 @@ function connect_local() {
   return $conn;
 }
 
-// aws ist mir zu kompliziert 
-function connect_host() {
 
-    $host = 'sql305.infinityfree.com';
-    $user = 'if0_40340051';
-    $pass = '9qyIH8BaHIZ6'; 
-    $db   = 'if0_40340051_yourspace_db';
+// function connect_host() {
 
-    $conn = new mysqli($host, $user, $pass, $db);
-    if ($conn->connect_error) die('Connect failed: ' . $conn->connect_error);
-    echo "Connected.";
+//     $host = 'sql305.infinityfree.com';
+//     $user = 'if0_40340051';
+//     $pass = '9qyIH8BaHIZ6'; 
+//     $db   = 'if0_40340051_yourspace_db';
 
-    return $conn;
+//     $conn = new mysqli($host, $user, $pass, $db);
+//     if ($conn->connect_error) die('Connect failed: ' . $conn->connect_error);
+//     echo "Connected.";
 
+//     return $conn;
 
-}
+// }
+
