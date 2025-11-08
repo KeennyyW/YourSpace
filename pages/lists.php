@@ -106,10 +106,6 @@ foreach ($idArray as $id) {
 
 function file_upload() {
 
-//     if (!isset($_FILES["list-cover"])) {
-//         die("There is no file to upload.");
-// }
-
 
     $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
 
@@ -122,11 +118,6 @@ function file_upload() {
         $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
     }
     
-
-//     if ($fileSize > 3145728) { // 3 MB (1 byte * 1024 * 1024 * 3 (for 3 MB))
-//     die("The file is too large");
-// }
-
 
     move_uploaded_file($filetemp, $dest);  
     if ($filetemp === null) {
@@ -184,7 +175,7 @@ function file_upload() {
                 <?php if (!$is_logged_in): ?>
                 <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
                 <?php else: ?>
-                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
+                <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
                 <?php endif; ?>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
@@ -300,14 +291,14 @@ function file_upload() {
                             <form action="lists.php" enctype="multipart/form-data" method="POST">
                                 <div>
                                     <label for="list-discription" class="col-form-label"></label>
-                                    <input type="text" class="form-control" id="list-title" name="list-title">
+                                    <input type="text" class="form-control" id="list-title" name="list-title" placeholder="List Name">
                                 </div>
                                 <div>
                                     <label for="list-discription" class="col-form-label"></label>
-                                    <textarea class="form-control" id="list-discription"" name="list-discription""></textarea>
+                                    <textarea class="form-control" id="list-discription"" name="list-discription" placeholder="Description"></textarea>
                                 </div>
                                 <div>
-                                    <label for="list-cover" class="col-form-label"></label>
+                                    <label for="list-cover" class="col-form-label">Upload banner Image</label>
                                     <input type="file" class="form-control" id="list-cover" name="list-cover">
                                 </div>
                                 <div class="modal-footer">
@@ -325,18 +316,18 @@ function file_upload() {
                             <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Paste Album name and Artist name</h5>
+                                            <h5 class="modal-title" id="exampleModalLabel">Enter album name and artist name</h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
                                             <form action="lists.php" method="POST"> 
                                             <div class="mb-3">
-                                                <label for="recipient-name" class="col-form-label">Album Name</label>
-                                                <input type="text" class="form-control" id="album-name1" name="album-name">
+                                                <label for="recipient-name" class="col-form-label"></label>
+                                                <input type="text" class="form-control" id="album-name1" name="album-name" placeholder="Album Name">
                                             </div>
                                             <div class="mb-3">
-                                                <label for="message-text" class="col-form-label">Artist Name</label>
-                                                <input type="text" class="form-control" id="artist-name1" name="artist-name">
+                                                <label for="message-text" class="col-form-label"></label>
+                                                <input type="text" class="form-control" id="artist-name1" name="artist-name" placeholder="Artist Name">
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

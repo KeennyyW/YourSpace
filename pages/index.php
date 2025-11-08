@@ -11,6 +11,8 @@ if (isset($_SESSION['username'])) {
     $user_id = $_SESSION["user_id"];
 
     
+
+    
     // dummy data
     
     echo $username;
@@ -20,8 +22,18 @@ if (isset($_SESSION['username'])) {
 
     // error handling function machen
 
+
+    function create_list($user_id, $conn) {
+    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
     $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
     $result = mysqli_query($conn, $sql);
+
+    $sql = "INSERT INTO `list_data` ( `user_id`,`banner_image`,`title`,`description` ) VALUES ('$user_id', '$banner_image',
+    'My List', 'Here you can describe your list!')";
+    $result = mysqli_query($conn, $sql);
+
+
+    }
 
 
     function get_user_lists($user_id, $conn) {
@@ -37,7 +49,7 @@ if (isset($_SESSION['username'])) {
     //$lists = get_user_lists($user_id, $conn);
 
     function get_list_data($lists, $conn) {
-        $sql = "select * from ";
+        $sql = "select * from list_data where list_id=''";
     }
     
     //$data = mysqli_fetch_assoc($result);
@@ -50,12 +62,7 @@ if (isset($_SESSION['username'])) {
         $is_logged_in = False;
     }
     
-
-    
 ?>
-
-
-
 
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -70,7 +77,7 @@ if (isset($_SESSION['username'])) {
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
                 <?php if ($is_logged_in): ?>
-                <a href="me.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">See Profile</a>
+                <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">See Profile</a>
                 <?php else: ?>
                 <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Login</a>
                 <?php endif; ?>

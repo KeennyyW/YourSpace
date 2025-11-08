@@ -1,12 +1,11 @@
 
 <?php
-session_start();
 require '../DB/db_connect.php';
-
-
+session_start();
 
 $conn = connect_local();
 $wrongpassword = False; 
+$doesnotexist = False;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -25,20 +24,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       $hash = password_hash($password, PASSWORD_DEFAULT);
 
-      $sql = "Select * from users where username='$username'";
-
-    
-      $result = mysqli_query($conn, $sql);
-
       $row = mysqli_fetch_assoc($result);
+      
+      $num = mysqli_num_rows($result);
+
       $databasehash = $row['password'];
       $email = $row['email'];
       $user_id = $row['user_id'];
-      
-      $num = mysqli_num_rows($result);
      
     
-      // check password and redirect 
+      // check if hash from entered password is the same as in db 
+
       if (password_verify($password, $databasehash )) {
 
         $_SESSION['username'] = $username;
@@ -52,11 +48,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $wrongpassword = True;
       }
     }
-
+    else {
+    $doesnotexist = True;
   }
 
-
-
+  }
+  
 ?>
 
 
@@ -107,6 +104,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php if ($wrongpassword === True) : ?>
     <div class="alert alert-warning my-4 text-center" role="alert">
       You enterd the wrong Password!
+    </div>
+    <?php else : ?>
+    
+    <?php endif; ?>
+
+    <?php if ($doesnotexist === True) : ?>
+    <div class="alert alert-warning my-4 text-center" role="alert">
+      User does not exist
     </div>
     <?php else : ?>
     
