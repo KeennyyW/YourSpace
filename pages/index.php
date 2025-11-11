@@ -72,22 +72,42 @@ if (isset($_SESSION['username'])) {
         
     }
 
+    
 
-    function get_user_lists($user_id) {
-        $sql = "SELECT GROUP_CONCAT(list_id) FROM `user_to_lists` where `user_to_lists` = '$'";
+function get_user_lists($user_id) {
+    $sql = "SELECT GROUP_CONCAT(list_id) AS lists
+            FROM user_to_lists
+            WHERE user_id = '$user_id'";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+    $row = mysqli_fetch_assoc($result);
+    $csv = $row['lists'] ?? '';            // z.B. "3,5,8"
+    return $csv === '' ? [] : explode(',', $csv); // → ["3","5","8"]
+}
+
+    function get_list_data($list_id) {
+        $sql = "select * from list_data where list_id='$list_id'";
         $result = mysqli_query($GLOBALS['connection'], $sql);
         $data = mysqli_fetch_assoc($result);
 
-        $lists = data["list_id"];
-        echo $lists;
-        return $lists;
+        $list_data_array = [$data["banner_image"], $data["title"], $data["description"]];
+        return $list_data_array;
+
+        
     }
+
+
+    //echo get_user_lists($user_id);  
+
+$lists = get_user_lists($user_id);
+
+foreach ($lists as $list_id) {
+    $data = get_list_data($list_id);
+    $banner_image = $data[0];
+    $title = $data[1];
+    $description = $data[2];
+}
 
     //$lists = get_user_lists($user_id, $conn);
-
-    function get_list_data($lists) {
-        $sql = "select * from list_data where list_id=''";
-    }
     
     //$data = mysqli_fetch_assoc($result);
 
@@ -133,7 +153,7 @@ else {
                 <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
                 <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
                 <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a classF="nav-link" href="index.html"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -171,6 +191,7 @@ else {
                                     </div>
                                 </div>
                             </li>
+                            <?php foreach ($lists as $item): ?>
                             <li class="list-group-item">
                                 <div class="card mb-3" style="max-width: 540px;">
                                     <div class="row g-0">
@@ -179,7 +200,7 @@ else {
                                         </div>
                                         <div class="col-md-8">
                                         <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
+                                            <h5 class="card-title"><?= htmlspecialchars($title)?></h5>
                                             <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                                             <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
                                         </div>
@@ -187,6 +208,7 @@ else {
                                     </div>
                                 </div>
                             </li>
+                            <?php endforeach; ?>
                             <li class="list-group-item">
                                 <div class="card mb-3" style="max-width: 540px;">
                                     <div class="row g-0">

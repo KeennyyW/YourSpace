@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   }
   else {
-    echo "Passwords must be the sanme";
+    echo "Passwords must be the same";
   }
 
   if ($num > 0) {
