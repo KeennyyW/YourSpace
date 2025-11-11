@@ -9,8 +9,8 @@ $doesnotexist = False;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-  $username = $_POST["username"];
-  $password = $_POST["password"];
+  $username = trim($_POST["username"] ?? '');
+  $password = trim($_POST["password"] ?? '');
 
   $sql = "Select * from users where username='$username'";
 
@@ -31,8 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $databasehash = $row['password'];
       $email = $row['email'];
       $user_id = $row['user_id'];
+      $username = $row['username'];
      
-    
+      
       // check if hash from entered password is the same as in db 
 
       if (password_verify($password, $databasehash )) {
@@ -41,6 +42,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['password'] = $password;
         $_SESSION['email'] = $email;
         $_SESSION['user_id'] = $user_id;
+
+        if ($username === 'admin') {
+          $_SESSION['is_logged_in'] = $is_logged_in;
+
+          header("location:admin.php");
+        }
+
+          
 
         header( "location:index.php");
       }

@@ -1,9 +1,7 @@
 <?php 
-session_abort();
 session_start();
 require '../DB/db_connect.php';
-$conn = connect_local();
-
+$GLOBALS['connection'] = connect_local();
 
 if (isset($_SESSION['username'])) {
     $username = $_SESSION["username"];
@@ -13,7 +11,7 @@ if (isset($_SESSION['username'])) {
     
 
     
-    // dummy data
+    
     
     echo $username;
     echo $user_id;
@@ -23,22 +21,61 @@ if (isset($_SESSION['username'])) {
     // error handling function machen
 
 
-    function create_list($user_id, $conn) {
-    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
+    function add_to_list($user_id, $list_name) {
+
+        // mysqli_insert_id() So eigentlich besser statt ORDER BY `list_id` DESC LIMIT 1";
+
+        $sql = "SELECT * FROM `user_to_lists` WHERE `user_id` = '$user_id' ORDER BY `list_id` DESC LIMIT 1";
+        $result = mysqli_query($GLOBALS['connection'], $sql);
+
+        $row = mysqli_fetch_assoc($result);
+        $num = mysqli_num_rows($result);
+        $list_id = $row['list_id'];
+
+        $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
+        $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES ('$banner_image', '$list_name', 'Here you can describe your list!', '$list_id')";
+        $result = mysqli_query($GLOBALS['connection'], $sql);
+
+    }   
+
+
+    
+
+    function create_list($user_id) {
+    
     $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
-    $result = mysqli_query($conn, $sql);
+    $result = mysqli_query($GLOBALS['connection'], $sql);
 
-    $sql = "INSERT INTO `list_data` ( `user_id`,`banner_image`,`title`,`description` ) VALUES ('$user_id', '$banner_image',
-    'My List', 'Here you can describe your list!')";
-    $result = mysqli_query($conn, $sql);
-
-
+    if ($result) {
+        return True;
+    }
+    
     }
 
 
-    function get_user_lists($user_id, $conn) {
-        $sql = "Select list_id from user_to_lists where user_id='$user_id'";
-        $result = mysqli_query($conn, $sql);
+
+    
+
+
+    
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $list_name = $_POST['list-name'];
+
+
+        create_list($user_id);
+        add_to_list($user_id, $list_name);
+        
+        //header("location:lists.php");
+
+
+        
+    }
+
+
+    function get_user_lists($user_id) {
+        $sql = "SELECT GROUP_CONCAT(list_id) FROM `user_to_lists` where `user_to_lists` = '$'";
+        $result = mysqli_query($GLOBALS['connection'], $sql);
         $data = mysqli_fetch_assoc($result);
 
         $lists = data["list_id"];
@@ -48,7 +85,7 @@ if (isset($_SESSION['username'])) {
 
     //$lists = get_user_lists($user_id, $conn);
 
-    function get_list_data($lists, $conn) {
+    function get_list_data($lists) {
         $sql = "select * from list_data where list_id=''";
     }
     
@@ -57,8 +94,8 @@ if (isset($_SESSION['username'])) {
     //echo data["list_id"];
 
     $is_logged_in = True;
-    }
-    else {
+}
+else {
         $is_logged_in = False;
     }
     
@@ -329,6 +366,39 @@ if (isset($_SESSION['username'])) {
 
 
             </div>
+            <div class="col">
+                        <div class="card h-100 cardStyle d-flex align-items-center justify-content-center">
+
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            Add List
+                            </button>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Enter Name of the List</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form action="index.php" method="POST"> 
+                                            <div class="mb-3">
+                                                <label for="recipient-name" class="col-form-label"></label>
+                                                <input type="text" class="form-control" id="list-name1" name="list-name" placeholder="List Name">
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-primary">Save</button>
+                                            </div>
+                                            </form>
+                                        </div>
+                                        
+                                    </div>
+                            </div>
+                    </div>
         </main>
         <footer class="bg-dark text-white text-center py-3 mt-auto">
             <div class="container">
