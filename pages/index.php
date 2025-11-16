@@ -7,15 +7,6 @@ if (isset($_SESSION['username'])) {
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
     $user_id = $_SESSION["user_id"];
-
-    
-
-    
-    
-    
-    echo $username;
-    echo $user_id;
-
     //$sql = "INSERT INTO `user_to_lists` (`user_id`) VALUES ('$user_id')";
 
     // error handling function machen
@@ -53,35 +44,25 @@ if (isset($_SESSION['username'])) {
     }
 
 
-
-    
-
-
-    
-
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $list_name = $_POST['list-name'];
-
-
-        create_list($user_id);
-        add_to_list($user_id, $list_name);
-        
-        //header("location:lists.php");
-
-
-        
+        if ($list_name) { 
+            create_list($user_id);
+            add_to_list($user_id, $list_name);
+            header("location:lists.php");
+            
+        }  
     }
-
-    
 
 function get_user_lists($user_id) {
     $sql = "SELECT GROUP_CONCAT(list_id) AS lists
             FROM user_to_lists
             WHERE user_id = '$user_id'";
+        
     $result = mysqli_query($GLOBALS['connection'], $sql);
     $row = mysqli_fetch_assoc($result);
-    $csv = $row['lists'] ?? '';            // z.B. "3,5,8"
-    return $csv === '' ? [] : explode(',', $csv); // → ["3","5","8"]
+    $csv = $row['lists'] ?? '';       
+    return $csv === '' ? [] : explode(',', $csv); 
 }
 
     function get_list_data($list_id) {
@@ -90,34 +71,18 @@ function get_user_lists($user_id) {
         $data = mysqli_fetch_assoc($result);
 
         $list_data_array = [$data["banner_image"], $data["title"], $data["description"]];
-        return $list_data_array;
-
         
+        return $list_data_array;
     }
 
 
-    //echo get_user_lists($user_id);  
-
+    //echo get_user_lists($user_id); 
 $lists = get_user_lists($user_id);
-
-foreach ($lists as $list_id) {
-    $data = get_list_data($list_id);
-    $banner_image = $data[0];
-    $title = $data[1];
-    $description = $data[2];
-}
-
-    //$lists = get_user_lists($user_id, $conn);
-    
-    //$data = mysqli_fetch_assoc($result);
-
-    //echo data["list_id"];
-
-    $is_logged_in = True;
+$is_logged_in = True;
 }
 else {
         $is_logged_in = False;
-    }
+    } 
     
 ?>
 
@@ -175,28 +140,21 @@ else {
                         <a href="" class="row justify-content-center my-4 link-offset-2 link-underline link-underline-opacity-0 text-white">Trending Lists</a>
                         
                         <ul class="list-group list-group-flush">
+                            <?php foreach ($lists as $list_id): ?>
+                            <?php 
+                            $data = get_list_data($list_id);
+                            $banner_image = $data[0] ??"";
+                            $title = $data[1] ??"";
+                            $description = $data[2] ??"";
+                            
+                            
+                              
+                            ?>
                             <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
+                                <div class="card mb-3 mx-auto" style="max-width: 540px;">
                                     <div class="row g-0">
                                         <div class="col-md-4">
-                                            <a href="lists.html"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
-                                        </div>
-                                        <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <?php foreach ($lists as $item): ?>
-                            <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
-                                    <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.php"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
+                                        <a href="lists.php"><img src="<?= htmlspecialchars($banner_image)?>" class="img-fluid rounded-start" alt="..."></a>
                                         </div>
                                         <div class="col-md-8">
                                         <div class="card-body">
@@ -210,72 +168,20 @@ else {
                             </li>
                             <?php endforeach; ?>
                             <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
-                                    <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.html"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
-                                        </div>
-                                        <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-                                        </div>
-                                        </div>
-                                    </div>
+                                <div class="card mb-3 my-4 d-flex justify-content-center style="max-width: 540px;">
+                                    
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                        Add List
+                                        </button>
+                                    
                                 </div>
                             </li>
-                            <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
-                                    <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.html"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
-                                        </div>
-                                        <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
-                                    <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.html"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
-                                        </div>
-                                        <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="list-group-item">
-                                <div class="card mb-3" style="max-width: 540px;">
-                                    <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.html"><img src="https://picsum.photos/200" class="img-fluid rounded-start" alt="..."></a>
-                                        </div>
-                                        <div class="col-md-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Card title</h5>
-                                            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            
+
                         </ul>
                     </div>
                 </section>
+                
 
 
 
@@ -388,15 +294,7 @@ else {
 
 
             </div>
-            <div class="col">
-                        <div class="card h-100 cardStyle d-flex align-items-center justify-content-center">
-
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            Add List
-                            </button>
-                            </a>
-                        </div>
-                    </div>
+            
 
                     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                             <div class="modal-dialog">
