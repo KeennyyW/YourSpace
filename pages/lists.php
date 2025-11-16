@@ -2,7 +2,7 @@
 session_start();
 require '../API/spotifyAPI.php';
 require '../DB/db_connect.php';
-
+$list_id = $_GET['id'] ?? null;
 
 $conn = connect_local();
 
@@ -146,7 +146,7 @@ function file_upload() {
             transform: scale(1.025);
         }
 
-        /* Added pseudo-element blur */
+        
         main {
           position: relative;
           overflow: hidden;

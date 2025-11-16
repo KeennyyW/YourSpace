@@ -29,9 +29,6 @@ if (isset($_SESSION['username'])) {
 
     }   
 
-
-    
-
     function create_list($user_id) {
     
     $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
@@ -54,16 +51,16 @@ if (isset($_SESSION['username'])) {
         }  
     }
 
-function get_user_lists($user_id) {
-    $sql = "SELECT GROUP_CONCAT(list_id) AS lists
-            FROM user_to_lists
-            WHERE user_id = '$user_id'";
-        
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-    $row = mysqli_fetch_assoc($result);
-    $csv = $row['lists'] ?? '';       
-    return $csv === '' ? [] : explode(',', $csv); 
-}
+    function get_user_lists($user_id) {
+        $sql = "SELECT GROUP_CONCAT(list_id) AS lists
+                FROM user_to_lists
+                WHERE user_id = '$user_id'";
+            
+        $result = mysqli_query($GLOBALS['connection'], $sql);
+        $row = mysqli_fetch_assoc($result);
+        $csv = $row['lists'] ?? '';       
+        return $csv === '' ? [] : explode(',', $csv); 
+    }
 
     function get_list_data($list_id) {
         $sql = "select * from list_data where list_id='$list_id'";
@@ -76,11 +73,11 @@ function get_user_lists($user_id) {
     }
 
 
-    //echo get_user_lists($user_id); 
-$lists = get_user_lists($user_id);
-$is_logged_in = True;
+    
+    $lists = get_user_lists($user_id);
+    $is_logged_in = True;
 }
-else {
+    else {
         $is_logged_in = False;
     } 
     
@@ -153,12 +150,12 @@ else {
                             <li class="list-group-item">
                                 <div class="card mb-3 mx-auto" style="max-width: 540px;">
                                     <div class="row g-0">
-                                        <div class="col-md-4">
-                                        <a href="lists.php"><img src="<?= htmlspecialchars($banner_image)?>" class="img-fluid rounded-start" alt="..."></a>
+                                        <div class="col-md-4" style="width:30%;>
+                                        <a href="lists.php"><img src="<?= htmlspecialchars($banner_image)?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="..."></a>
                                         </div>
                                         <div class="col-md-8">
                                         <div class="card-body">
-                                            <h5 class="card-title"><?= htmlspecialchars($title)?></h5>
+                                            <h5 class="card-title "><?= htmlspecialchars($title)?></h5>
                                             <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                                             <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
                                         </div>
