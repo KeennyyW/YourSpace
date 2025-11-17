@@ -31,6 +31,7 @@ if (isset($_SESSION['username'])) {
         $row = mysqli_fetch_assoc($result);
         $num = mysqli_num_rows($result);
         $list_id = $row['list_id'];
+        $description = "Here you can write your own description!";
 
         $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
         $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES ('$banner_image', '$list_name', 'Here you can describe your list!', '$list_id')";
@@ -80,20 +81,22 @@ function get_user_lists($user_id) {
             WHERE user_id = '$user_id'";
     $result = mysqli_query($GLOBALS['connection'], $sql);
     $row = mysqli_fetch_assoc($result);
-    $csv = $row['lists'] ?? '';            // z.B. "3,5,8"
-    return $csv === '' ? [] : explode(',', $csv); // → ["3","5","8"]
+    $csv = $row['lists'] ?? '';      
+          
+    return $csv === '' ? [] : explode(',', $csv); 
 }
 
-    function get_list_data($list_id) {
+function get_list_data($list_id) {
         $sql = "select * from list_data where list_id='$list_id'";
         $result = mysqli_query($GLOBALS['connection'], $sql);
         $data = mysqli_fetch_assoc($result);
 
         $list_data_array = [$data["banner_image"], $data["title"], $data["description"]];
+
         return $list_data_array;
 
         
-    }
+}
 
 
     //echo get_user_lists($user_id);  
