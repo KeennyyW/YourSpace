@@ -22,11 +22,11 @@
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">

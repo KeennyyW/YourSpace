@@ -23,3 +23,8 @@ list_id
 list_items:
 list_id,
 list_name 
+
+
+list_albums: 
+list_id, 
+ablum_id

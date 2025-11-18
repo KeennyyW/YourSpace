@@ -2,107 +2,53 @@
 session_start();
 require '../API/spotifyAPI.php';
 require '../DB/db_connect.php';
+//require 'static/func.php';
 $list_id = $_GET['id'] ?? null;
-
 $conn = connect_local();
 
-if (isset($_SESSION['username'])) {
-    $username = $_SESSION["username"];
-    $email = $_SESSION["email"];
+function add_album_to_list($conn, $album_id, $list_id,) {
 
-    // dummy data
-    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
-    $title = "Test_Title";
-    $description = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
-    
+    $sql = "INSERT INTO `list_albums` (`list_id`, `album_id`) VALUES ('$list_id', '$album_id')";
+    $result = mysqli_query($conn, $sql);
 
-    $is_logged_in = True;
-
-
-    $sql = "INSERT INTO user_album_list (banner_image, title, description)
-        VALUES ('$banner_image', '$title', '$description')";
-
-    //$result = mysqli_query($conn, $sql);    
-    
-    // if ($result) {
-    //     echo"passt";
-    // }
-
-    // $sql = "Select user_id from users where username='$username'";
-    $list_title = $title;
-    $list_description = $description;
-    $coverPath = $banner_image;
-
-}
-else {
-    $list_title = "My Album List";
-    $list_description = "Description";
-    $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg"; 
-}
-
-
-
-// test ids
-$idArray = array(
-    '674hSR0oJq5jQeVOmiVGbw',   
-  '4mwrMLVKo940qLFXEIef4w',   
-  '0ETFjACtuP2ADo6LFhL6HN',   
-  '4yP0hdKOZPNshxUOjY0cZj',   
-  '3T4tUhGYeRNVUGevb0wThu',   
-  '1A2GTWGtFfWp7KSQTwWOyo',   
-  '1vANZV20H5B4Fk6yf7Ot9a',   
-  '5zi7WsKlIiUXv09tbGLKsE',   
-  '4SZko61aMnmgvNhfhgTuD3',   
-  '382ObEPsp2rxGrnsizN5TX',   
-  '2ODvWsOgouMbaA5xf0RkJe',   
-  '1ATL5GLyefJaxhQzSPVrLX',  );
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $add_album_name = $_POST['album-name'] ?? null;
-    $add_artist_name = $_POST['artist-name'] ?? null; 
-
-    $list_title = $_POST['list-title'] ?? "List Title";
-    $list_description = $_POST['list-discription'] ?? "Description";
-    $coverPath = file_upload();
-    
-        $album = [];
-
-        if ($add_album_name != '' || $add_album_name != '') {
+    if ($result) {
+        $sign_up_check = True;
         
-        // istead of an array, data will be saved to a database in the future
-
-        $idArray[] = getIdbyName($add_album_name, $add_artist_name);
-
-    
+    }
+    return $result;
 }
-
-}
-
 
 function getIdbyName($albumName, $artistName) {
+
     $query = urlencode($albumName . ' ' . $artistName);
     $data = spotify_get("search?q=" . $query . "&type=album&limit=1");
-    
     $album = $data['albums']['items'][0] ?? null;
+
     return $album['id'] ?? null;
-    
-    }
-
-
-foreach ($idArray as $id) {
-    
-    $data = spotify_get("albums/" . urlencode($id));
-
-
-
-    $album[] = [
-        'id'     => $data['id'] ?? null,
-        'name'   => $data['name'] ?? 'Album was not found',
-        'artist' => $data['artists'][0]['name'] ?? 'Unknown',
-        'cover'  => $data['images'][0]['url'] ?? 'https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg',
-    ];
 }
 
+function update_list_data($conn, $list_id, $title, $banner_image, $description) {
+        $sql = "UPDATE list_data SET title = '$title', description = '$description', banner_image = '$banner_image' WHERE list_id = '$list_id'";
+        
+        mysqli_query($conn, $sql);
+}
+
+function get_list_data($conn, $list_id) {
+        $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
+        $result = mysqli_query($conn, $sql);
+        if (!$result) return [null, null, null];
+
+        $row = mysqli_fetch_assoc($result);
+        if (!$row) {
+            return [null, null, null];
+        }
+
+        return [
+            $row["banner_image"] ?? null,
+            $row["title"] ?? null,
+            $row["description"] ?? null
+        ];
+}
 
 function file_upload() {
 
@@ -125,7 +71,83 @@ function file_upload() {
     }
     return $dest;
 }
-  
+
+if (isset($_SESSION['username'])) {
+    $is_logged_in = True;
+    $username = $_SESSION["username"];
+    $email = $_SESSION["email"];
+
+    $list_data_array = get_list_data($conn, $list_id);
+
+    $banner_image = $list_data_array[0] ?? null;
+    $title        = $list_data_array[1] ?? "My Album List";
+    $description  = $list_data_array[2] ?? "Description";
+    
+
+
+    $sql = "INSERT INTO user_album_list (banner_image, title, description) VALUES ('$banner_image', '$title', '$description')";
+
+    $list_title = $title;
+    $list_description = $description;
+    $coverPath = $banner_image;
+
+}
+else {
+    $list_title = "My Album List";
+    $list_description = "Description";
+    $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg"; 
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    if (isset($_POST["change"])) {
+
+        $list_title = $_POST['list-title'] ?? "List Title";
+        $list_description = $_POST['list-discription'] ?? "Description";
+        $banner_image = $_POST['list-cover'];
+
+        update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
+    }
+
+    if (isset($_POST["add"])) {
+        $add_album_name  = trim($_POST['album-name']  ?? '');
+        $add_artist_name = trim($_POST['artist-name'] ?? '');
+
+        if ($add_album_name !== '' && $add_artist_name !== '') {
+
+            $album_id = getIdbyName($add_album_name, $add_artist_name);
+
+            if ($album_id) {
+                add_album_to_list($conn, $album_id, $list_id);
+
+            } 
+            echo "not found";
+        }
+        echo "Enter both!";
+    }
+}    
+
+$sql = "select album_id from list_albums where list_id = '$list_id'";
+$result = mysqli_query($conn, $sql);
+
+$idArray = [];                    
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $idArray[] = $row['album_id'];   
+}
+
+$album = []; 
+foreach ($idArray as $id) {
+
+    $data = spotify_get("albums/" . urlencode($id));
+
+    $album[] = [
+        'id'     => $data['id'] ?? null,
+        'name'   => $data['name'] ?? 'Album was not found',
+        'artist' => $data['artists'][0]['name'] ?? 'Unknown',
+        'cover'  => $data['images'][0]['url'] ?? 'https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg',
+    ];
+}
 
 ?>
 
@@ -136,7 +158,7 @@ function file_upload() {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="csss/index.css">
 
     <style>
         .cardStyle {
@@ -145,7 +167,6 @@ function file_upload() {
         .cardStyle:hover {
             transform: scale(1.025);
         }
-
         
         main {
           position: relative;
@@ -188,11 +209,11 @@ function file_upload() {
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -225,6 +246,7 @@ function file_upload() {
                             Edit Info
                             </button>
                         </div>
+                        
                     </div>
                     <div class="col">
                     <div class="border rounded-3 p-4 shadow " style="backdrop-filter: blur(10px);">
@@ -236,7 +258,10 @@ function file_upload() {
 
             <div>
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+
+                    <?php if ($album): ?>
                     <?php foreach ($album as $albums): ?>
+
                     <div class="col">
                         <div class="card h-100 cardStyle">
                             <?php if ($albums['id'] === null) : ?>
@@ -251,25 +276,39 @@ function file_upload() {
                         </div>
                         </div>
                     </div>
+
                     <?php endforeach; ?>
 
                     <div class="col">
-                        <div class="card h-100 cardStyle d-flex align-items-center justify-content-center">
-
+                    <div class="card h-100 cardStyle d-flex flex-column justify-content-center align-items-center">
+                        <div class="card-body d-flex flex-column justify-content-center align-items-center">
                             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            Add Album
+                                Add Album
                             </button>
-                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                    <?php else: ?>
+
+
+                    <div class="col">
+                        <div class="card h-100 cardStyle d-flex flex-column">
+                            <div class="ratio ratio-1x1 w-100">
+                                <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/eb777e7a-7d3c-487e-865a-fc83920564a1/d7kpm65-437b2b46-06cd-4a86-9041-cc8c3737c6f0.jpg/v1/fit/w_800,h_800,q_70,strp/no_album_art__no_cover___placeholder_picture_by_cmdrobot_d7kpm65-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODAwIiwicGF0aCI6Ii9mL2ViNzc3ZTdhLTdkM2MtNDg3ZS04NjVhLWZjODM5MjA1NjRhMS9kN2twbTY1LTQzN2IyYjQ2LTA2Y2QtNGE4Ni05MDQxLWNjOGMzNzM3YzZmMC5qcGciLCJ3aWR0aCI6Ijw9ODAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.AVmAq4npOn-VyRsSHmH-kRXy6dIWpNQ66ORwA67MWIQ" alt="">
+                            </div>
+
+                            <div class="card-body d-flex align-items-center justify-content-center">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    Add Album
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    </div>
-
-
+                    <?php endif; ?>
                     
-                    
-
-                    
+                    </div>    
             </div>
         </div>
         </main>
@@ -288,7 +327,7 @@ function file_upload() {
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body" method="POST">
-                            <form action="lists.php" enctype="multipart/form-data" method="POST">
+                            <form action="lists.php?id=<?= urlencode($list_id) ?>" enctype="multipart/form-data" method="POST">
                                 <div>
                                     <label for="list-discription" class="col-form-label"></label>
                                     <input type="text" class="form-control" id="list-title" name="list-title" placeholder="List Name">
@@ -298,12 +337,12 @@ function file_upload() {
                                     <textarea class="form-control" id="list-discription"" name="list-discription" placeholder="Description"></textarea>
                                 </div>
                                 <div>
-                                    <label for="list-cover" class="col-form-label">Upload banner Image</label>
-                                    <input type="file" class="form-control" id="list-cover" name="list-cover">
+                                    <label for="list-cover" class="col-form-label">Image Link</label>
+                                    <input type="text" class="form-control" id="list-cover" name="list-cover">
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                    <button type="submit" name="change" class="btn btn-primary" value="change">Save changes</button>
                                 </div>
                             </form>
                         </div>
@@ -320,7 +359,7 @@ function file_upload() {
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <form action="lists.php" method="POST"> 
+                                            <form action="lists.php?id=<?= urlencode($list_id) ?>" method="POST"> 
                                             <div class="mb-3">
                                                 <label for="recipient-name" class="col-form-label"></label>
                                                 <input type="text" class="form-control" id="album-name1" name="album-name" placeholder="Album Name">
@@ -331,7 +370,7 @@ function file_upload() {
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                <button type="submit" class="btn btn-primary">Save</button>
+                                                <button type="submit" name="add" class="btn btn-primary" value="add">Save</button>
                                             </div>
                                             </form>
                                         </div>
