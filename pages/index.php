@@ -22,6 +22,7 @@ if (isset($_SESSION['username'])) {
         $row = mysqli_fetch_assoc($result);
         $num = mysqli_num_rows($result);
         $list_id = $row['list_id'];
+        $description = "Here you can write your own description!";
 
         $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
         $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES ('$banner_image', '$list_name', 'Here you can describe your list!', '$list_id')";
@@ -51,6 +52,7 @@ if (isset($_SESSION['username'])) {
         }  
     }
 
+<<<<<<< HEAD
     function get_user_lists($user_id) {
         $sql = "SELECT GROUP_CONCAT(list_id) AS lists
                 FROM user_to_lists
@@ -61,16 +63,38 @@ if (isset($_SESSION['username'])) {
         $csv = $row['lists'] ?? '';       
         return $csv === '' ? [] : explode(',', $csv); 
     }
+=======
+    
 
-    function get_list_data($list_id) {
+function get_user_lists($user_id) {
+    $sql = "SELECT GROUP_CONCAT(list_id) AS lists
+            FROM user_to_lists
+            WHERE user_id = '$user_id'";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+    $row = mysqli_fetch_assoc($result);
+    $csv = $row['lists'] ?? '';      
+          
+    return $csv === '' ? [] : explode(',', $csv); 
+}
+>>>>>>> 4cc6324e0e74c0d657f08ec42636d0ef68d4aee5
+
+function get_list_data($list_id) {
         $sql = "select * from list_data where list_id='$list_id'";
         $result = mysqli_query($GLOBALS['connection'], $sql);
         $data = mysqli_fetch_assoc($result);
 
         $list_data_array = [$data["banner_image"], $data["title"], $data["description"]];
+<<<<<<< HEAD
         
         return $list_data_array;
     }
+=======
+
+        return $list_data_array;
+
+        
+}
+>>>>>>> 4cc6324e0e74c0d657f08ec42636d0ef68d4aee5
 
 
     
