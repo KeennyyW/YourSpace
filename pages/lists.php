@@ -2,6 +2,8 @@
 session_start();
 require '../API/spotifyAPI.php';
 require '../DB/db_connect.php';
+//require 'static/func.php';
+$list_id = $_GET['id'] ?? null;
 
 
 $conn = connect_local();
@@ -10,10 +12,38 @@ if (isset($_SESSION['username'])) {
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
 
+
+
+ function get_list_data($list_id) {
+        $sql = "select * from list_data where list_id='$list_id'";
+        $result = mysqli_query($conn, $sql);
+        $row = mysqli_fetch_assoc($result);
+        //$num = mysqli_num_rows($result);
+
+        $list_data_array = [$row["banner_image"], $row["title"], $row["description"]];
+        return $list_data_array;
+    }
+
+        $list_data_array = get_list_data($conn, $list_id);
+
+
+
+
+    function update_list_data($conn, $list_id, $title, $banner_image, $description) {
+        $sql = "UPDATE list_data 
+        SET title = '$title',
+            description = '$description',
+            banner_image = '$banner_image'
+        WHERE list_id = '$list_id'";
+
+        $result = mysqli_query($conn, $sql);
+
+    }
+
     // dummy data
-    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
-    $title = "Test_Title";
-    $description = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.";
+    $banner_image = $list_data_array[0] ;
+    $title = $list_data_array[1];
+    $description = $list_data_array[1];
     
 
     $is_logged_in = True;
@@ -63,7 +93,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $list_title = $_POST['list-title'] ?? "List Title";
     $list_description = $_POST['list-discription'] ?? "Description";
-    $coverPath = file_upload();
+    $banner_image = $_POST['list-cover'];
+
+    update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
     
         $album = [];
 
@@ -136,7 +168,7 @@ function file_upload() {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="csss/index.css">
 
     <style>
         .cardStyle {
@@ -146,7 +178,7 @@ function file_upload() {
             transform: scale(1.025);
         }
 
-        /* Added pseudo-element blur */
+        
         main {
           position: relative;
           overflow: hidden;
@@ -225,6 +257,7 @@ function file_upload() {
                             Edit Info
                             </button>
                         </div>
+                        
                     </div>
                     <div class="col">
                     <div class="border rounded-3 p-4 shadow " style="backdrop-filter: blur(10px);">
@@ -298,8 +331,8 @@ function file_upload() {
                                     <textarea class="form-control" id="list-discription"" name="list-discription" placeholder="Description"></textarea>
                                 </div>
                                 <div>
-                                    <label for="list-cover" class="col-form-label">Upload banner Image</label>
-                                    <input type="file" class="form-control" id="list-cover" name="list-cover">
+                                    <label for="list-cover" class="col-form-label">Image Link</label>
+                                    <input type="text" class="form-control" id="list-cover" name="list-cover">
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
