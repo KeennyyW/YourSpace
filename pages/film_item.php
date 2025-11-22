@@ -1,6 +1,4 @@
-<!-- 
-
-<?php
+<?php/*
 require_once('vendor/autoload.php');
 
 $client = new \GuzzleHttp\Client();
@@ -17,8 +15,7 @@ $response = $client->request('GET', 'https://api.themoviedb.org/3/movie/'+$moveI
 
 
 echo $response->getBody();
-?> -->
-
+*/?>
 // I dont really know what API to use 
 
 
@@ -27,7 +24,8 @@ echo $response->getBody();
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
+    <title>Film</title>
+    <link rel="icon" type="image/x-icon" href="https://picsum.photos/17/17"> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/index.css">
   </head>
@@ -46,11 +44,11 @@ echo $response->getBody();
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="album_item.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="film_item.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="art_item.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="games_item.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="books_item.php"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -153,7 +151,7 @@ echo $response->getBody();
 
             <div>
                 <div class="container-lg border rounded-3 d-flex justify-content-center align-items-center">
-                    <h4 class="my-4"> Bschreibung: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla quisquam minus impedit aliq
+                    <h4 class="my-4"> Beschreibung: Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla quisquam minus impedit aliq
                         uam velit voluptatum expedita iusto? Id et dignissimos nostrum soluta aspernatur cum at mollitia impedit culpa vero
                         ! In!
                         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestiae faci
@@ -167,6 +165,11 @@ echo $response->getBody();
                     </h4>
             </div>
         </main>
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            <div class="container">
+                <small>&copy; 2025 YourSpace. All rights reserved.</small>
+            </div>
+        </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>

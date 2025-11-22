@@ -1,69 +1,68 @@
 
 <?php
-  $servername = "localhost:3306";
-  $username = "root";
-  $password = "";
+require '../DB/db_connect.php';
+session_start();
 
-  $database = "yourspace";
-
-  // Create connection
-  $conn = mysqli_connect($servername, $username, $password, $database);
-
-  // Check connection
-  if (!$conn)
-  {
-    die("Connection failed: " . mysqli_connect_error($conn));
-  }
-  else
-  {
-    echo "Connected successfully";
-    echo "<br>";
-    
-  }
-
+$conn = connect_local();
+$wrongpassword = False; 
+$doesnotexist = False;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-  $username = $_POST["username"];
-  $password = $_POST["password"];
-
+  $username = trim($_POST["username"] ?? '');
+  $password = trim($_POST["password"] ?? '');
 
   $sql = "Select * from users where username='$username'";
 
   $result = mysqli_query($conn, $sql);
-  
+
   $num = mysqli_num_rows($result); 
 
 
-  if ($password1 == $password2) {
 
+    if ($num > 0) {
 
-    if ($num == 0) {
+      $hash = password_hash($password, PASSWORD_DEFAULT);
 
-      $hash = password_hash($password1, PASSWORD_DEFAULT);
+      $row = mysqli_fetch_assoc($result);
+      
+      $num = mysqli_num_rows($result);
 
-      $sql = "INSERT INTO `users` ( `username`, 
-                `password`) VALUES ('$username', 
-                '$hash')";
+      $databasehash = $row['password'];
+      $email = $row['email'];
+      $user_id = $row['user_id'];
+      $username = $row['username'];
+     
+      
+      // check if hash from entered password is the same as in db 
 
-      $result = mysqli_query($conn, $sql);
+      if (password_verify($password, $databasehash )) {
 
-      if ($result) {
-        echo "Passt";
+        $_SESSION['username'] = $username;
+        $_SESSION['password'] = $password;
+        $_SESSION['email'] = $email;
+        $_SESSION['user_id'] = $user_id;
+
+        if ($username === 'admin') {
+          $_SESSION['is_logged_in'] = $is_logged_in;
+
+          header("location:admin.php");
+        }
+
+          
+
+        header( "location:index.php");
+      }
+      else {
+        $wrongpassword = True;
       }
     }
-
-  }
-  else {
-    echo "Passwords must be the sanme";
+    else {
+    $doesnotexist = True;
   }
 
-  if ($num > 0) {
-    echo "username already exists";
   }
-}
-
-
+  
 ?>
 
 
@@ -72,8 +71,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Signup</title>
-
+    <title>Login</title>
+    <link rel="icon" type="image/x-icon" href="https://picsum.photos/17/17"> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   </head>
 
@@ -95,7 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <form method="POST" action="login.php" class="bg-body p-4 rounded-3 border border-secondary">
 
         <div class="mb-3">
-          <input type="email" class="form-control rounded" id="username" name="username" placeholder="Usermame">
+          <input type="text" class="form-control rounded" id="username" name="username" placeholder="Username">
         </div>
 
         <div class="mb-3">
@@ -110,9 +109,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </p>
       </form>
     </div>
-    <?= if ($password1 == $password2) {
-        echo "password must be the same"
-    }
+
+    <?php if ($wrongpassword === True) : ?>
+    <div class="alert alert-warning my-4 text-center" role="alert">
+      You enterd the wrong Password!
+    </div>
+    <?php else : ?>
+    
+    <?php endif; ?>
+
+    <?php if ($doesnotexist === True) : ?>
+    <div class="alert alert-warning my-4 text-center" role="alert">
+      User does not exist
+    </div>
+    <?php else : ?>
+    
+    <?php endif; ?>
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>

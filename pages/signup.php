@@ -1,24 +1,10 @@
 
 <?php
-  $servername = "localhost:3306";
-  $username = "root";
-  $password = "";
+require '../DB/db_connect.php';
 
-  $database = "yourspace";
+$conn = connect_local();
 
-  // Create connection
-  $conn = mysqli_connect($servername, $username, $password, $database);
-
-  // Check connection
-  if (!$conn)
-  {   
-    die("Connection failed: " . mysqli_connect_error($conn));
-  }
-  else
-  {
-    echo "Connected successfully";
-  }
-
+$sign_up_check = false;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -49,15 +35,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $result = mysqli_query($conn, $sql);
 
       if ($result) {
-        echo "Passt";
+        $sign_up_check = True;
       }
     }
 
   }
-  else {
-    echo "Passwords must be the sanme";
-  }
-
   if ($num > 0) {
     echo "username already exists";
   }
@@ -73,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Signup</title>
-
+    <link rel="icon" type="image/x-icon" href="https://picsum.photos/17/17"> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   </head>
 
@@ -113,11 +95,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <p class="text-center text-secondary small mb-0">
           Already have an account?
-          <a href="" class="text-primary text-decoration-none">Sign in</a>
+          <a href="login.php" class="text-primary text-decoration-none">Log In</a>
         </p>
       </form>
 
     </div>
+
+    <?php if ($password1 != $password2) : ?>
+    <div class="alert alert-success my-4" role="alert">
+      Passwords must be the same.
+    </div>
+    <?php else : ?>
+    <?php endif; ?>
+
+    <?php if ($sign_up_check === True) : ?>
+    <div class="alert alert-success my-4" role="alert">
+      Account was created!
+    </div>
+    <?php else : ?>
+    <?php endif; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>

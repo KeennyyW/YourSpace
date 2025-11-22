@@ -37,14 +37,15 @@ foreach ($data['tracks']['items'] as $track) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
+    <title>Music</title>
+     <link rel="icon" type="image/x-icon" href="https://picsum.photos/17/17">   
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/index.css">
   </head>
   <body>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid d-flex justify-content-between align-items-center">
-                <a href="login.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
+                <a href="signup.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNav"
@@ -56,11 +57,11 @@ foreach ($data['tracks']['items'] as $track) {
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.html"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="album_item.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="film_item.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="art_item.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="games_item.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="books_item.php"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
