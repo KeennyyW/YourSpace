@@ -3,27 +3,30 @@ session_start();
 require '../DB/db_connect.php';
 $GLOBALS['connection'] = connect_local();
 
+if (isset($_POST["logout"])) {
+        session_destroy();
+        header("location:index.php");
+}
+
 if (isset($_SESSION['username'])) {
     $is_logged_in = True;
+    
 
-    echo $_SESSION['username'];
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
     $user_id = $_SESSION["user_id"];
+    
 
     function get_list_data($list_id) {
         $sql = "select * from list_data where list_id='$list_id'";
         $result = mysqli_query($GLOBALS['connection'], $sql);
         $row = mysqli_fetch_assoc($result);
-        //$num = mysqli_num_rows($result);
 
         $list_data_array = [$row["banner_image"], $row["title"], $row["description"]];
         return $list_data_array;
     }
 
     function add_to_list($user_id, $list_name) {
-
-        // mysqli_insert_id() So eigentlich besser statt ORDER BY `list_id` DESC LIMIT 1";
 
         $sql = "SELECT * FROM `user_to_lists` WHERE `user_id` = '$user_id' ORDER BY `list_id` DESC LIMIT 1";
         $result = mysqli_query($GLOBALS['connection'], $sql);
@@ -93,6 +96,11 @@ if (isset($_SESSION['username'])) {
             <div class="container-fluid d-flex justify-content-between align-items-center">
                 <?php if ($is_logged_in): ?>
                 <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">See Profile</a>
+                <form action="index.php" method="post">
+                    <label for="logout"></label>
+                    <button type="submit" name="logout" class="btn btn-primary mx-2 value="logout">Logout</button>
+                                           
+                </form>
                 <?php else: ?>
                 <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Login</a>
                 <?php endif; ?>
@@ -133,7 +141,7 @@ if (isset($_SESSION['username'])) {
                         <a href="" class="row justify-content-center my-4 link-offset-2 link-underline link-underline-opacity-0 text-white">My Lists</a>
                         
                         <ul class="list-group list-group-flush">
-                            
+
                             <?php if (!empty($lists)): ?>
                             <?php foreach ($lists as $list_id): ?>
                             <?php 

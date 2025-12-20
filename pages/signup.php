@@ -3,7 +3,7 @@
 require '../DB/db_connect.php';
 
 $conn = connect_local();
-
+$sign_up_check = False;
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   }
   else {
-    echo "Passwords must be the sanme";
+    echo "Passwords must be the same";
   }
 
   if ($num > 0) {

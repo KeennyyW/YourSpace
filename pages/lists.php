@@ -4,6 +4,7 @@ require '../API/spotifyAPI.php';
 require '../DB/db_connect.php';
 //require 'static/func.php';
 $list_id = $_GET['id'] ?? null;
+$user_id = $_SESSION['user_id'] ?? null;
 $conn = connect_local();
 
 function add_album_to_list($conn, $album_id, $list_id,) {
@@ -16,6 +17,18 @@ function add_album_to_list($conn, $album_id, $list_id,) {
         
     }
     return $result;
+}
+
+function delete_list($conn, $list_id, $user_id) {
+    $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
+    mysqli_query($conn, $sql2);
+
+    $sql1 = "DELETE FROM list_data WHERE list_id = $list_id";
+    mysqli_query($conn, $sql1);
+
+    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id AND user_id = $user_id";
+    mysqli_query($conn, $sql);
+
 }
 
 function getIdbyName($albumName, $artistName) {
@@ -124,6 +137,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "not found";
         }
         echo "Enter both!";
+    }
+
+    if (isset($_POST["delete"])) {
+        delete_list($conn, $list_id, $user_id);
+        header("location:index.php");
     }
 }    
 
@@ -312,6 +330,14 @@ foreach ($idArray as $id) {
             </div>
         </div>
         </main>
+        
+        <div class="d-flex justify-content-center">
+            <form method="POST" action="lists.php?id=<?= urlencode($list_id) ?>">
+                <label for="delete"></label>
+                <button type="submit" class="btn btn-danger btn-lg" name="delete" value="delete">Delete List</button>
+            </form>
+        </div>
+        
 
         <footer class="bg-dark text-white text-center py-3 mt-auto">
             <div class="container">
