@@ -1,8 +1,8 @@
 
 <?php
-require '../DB/db_connect.php';
+require 'static/func.php';
 
-$conn = connect_local();
+$conn = $GLOBALS['connection'];
 $sign_up_check = False;
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 

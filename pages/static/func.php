@@ -1,12 +1,119 @@
 <?php
 require '../DB/db_connect.php';
-     = connect_local();
-function get_list_data($list_id) {
-        $sql = "select * from list_data where list_id='$list_id'";
-        $result = mysqli_query($GLOBALS['connection'], $sql);
-        $data = mysqli_fetch_assoc($result);
+$conn = $GLOBALS['connection'];
 
-        $list_data_array = [$data["banner_image"], $data["title"], $data["description"]];
-        
-        return $list_data_array;
+function add_album_to_list($conn, $album_id, $list_id,) {
+
+    $sql = "INSERT INTO `list_albums` (`list_id`, `album_id`) VALUES ('$list_id', '$album_id')";
+    $result = mysqli_query($conn, $sql);
+
+    if ($result) {
+        $sign_up_check = True;
+
     }
+    return $result;
+}
+
+function delete_list($conn, $list_id, $user_id) {
+    $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
+    mysqli_query($conn, $sql2);
+
+    $sql1 = "DELETE FROM list_data WHERE list_id = $list_id";
+    mysqli_query($conn, $sql1);
+
+    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id AND user_id = $user_id";
+    mysqli_query($conn, $sql);
+
+}
+
+function getIdbyName($albumName, $artistName) {
+
+    $query = urlencode($albumName . ' ' . $artistName);
+    $data = spotify_get("search?q=" . $query . "&type=album&limit=1");
+    $album = $data['albums']['items'][0] ?? null;
+
+    return $album['id'] ?? null;
+}
+
+function update_list_data($conn, $list_id, $title, $banner_image, $description) {
+    $sql = "UPDATE list_data SET title = '$title', description = '$description', banner_image = '$banner_image' WHERE list_id = '$list_id'";
+
+    mysqli_query($conn, $sql);
+}
+
+function get_list_data($list_id, $conn) {
+    $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
+    $result = mysqli_query($conn, $sql);
+    if (!$result) return [null, null, null];
+
+    $row = mysqli_fetch_assoc($result);
+    if (!$row) {
+        return [null, null, null];
+    }
+
+    return [
+        $row["banner_image"] ?? null,
+        $row["title"] ?? null,
+        $row["description"] ?? null
+    ];
+}
+
+function file_upload() {
+
+
+    $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
+
+    if ($filetemp !== null) {
+        $fileSize = filesize(filename: $filetemp);
+        $name = basename($_FILES['list-cover']['name']);
+        $dest = 'uploads/' . $name;
+    }
+    else {
+        $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
+    }
+
+
+    move_uploaded_file($filetemp, $dest);
+    if ($filetemp === null) {
+        return null;
+    }
+    return $dest;
+}
+
+function add_to_list($user_id, $list_name) {
+
+    $sql = "SELECT * FROM `user_to_lists` WHERE `user_id` = '$user_id' ORDER BY `list_id` DESC LIMIT 1";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+
+    $row = mysqli_fetch_assoc($result);
+    $num = mysqli_num_rows($result);
+    $list_id = $row['list_id'];
+    $description = "Here you can write your own description!";
+
+    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
+    $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES ('$banner_image', '$list_name', '$description', '$list_id')";
+    mysqli_query($GLOBALS['connection'], $sql);
+
+}
+
+function create_list($user_id) {
+
+    $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+
+    if ($result) {
+        return True;
+    }
+
+}
+
+function get_user_lists($user_id) {
+    $sql = "SELECT GROUP_CONCAT(list_id) AS lists
+                FROM user_to_lists
+                WHERE user_id = '$user_id'";
+
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+    $row = mysqli_fetch_assoc($result);
+    $csv = $row['lists'] ?? '';
+    return $csv === '' ? [] : explode(',', $csv);
+}

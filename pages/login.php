@@ -1,9 +1,9 @@
 
 <?php
-require '../DB/db_connect.php';
+require 'static/func.php';
 session_start();
 
-$conn = connect_local();
+$conn = $GLOBALS['connection'];
 $wrongpassword = False; 
 $doesnotexist = False;
 

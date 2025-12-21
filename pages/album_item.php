@@ -169,7 +169,7 @@ foreach ($data['tracks']['items'] as $track) {
                 <div class="container-lg border rounded-3 d-flex justify-content-center align-items-center">
                     <div class="card my-4" style="width: 50rem;">
                         <div class="card-header">
-                            <h3><?= htmlspecialchars($albumName) ?> Song List</h1>
+                            <h3><?= htmlspecialchars($albumName) ?> Song List</h3>
                         </div>
                         <ul class="list-group list-group-flush">
                             

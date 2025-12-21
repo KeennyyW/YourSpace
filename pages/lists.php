@@ -1,102 +1,23 @@
 <?php
+
 session_start();
 require '../API/spotifyAPI.php';
-require '../DB/db_connect.php';
-//require 'static/func.php';
+require 'static/func.php';
+
+$conn = $GLOBALS['connection'];
 $list_id = $_GET['id'] ?? null;
 $user_id = $_SESSION['user_id'] ?? null;
-$conn = connect_local();
-
-function add_album_to_list($conn, $album_id, $list_id,) {
-
-    $sql = "INSERT INTO `list_albums` (`list_id`, `album_id`) VALUES ('$list_id', '$album_id')";
-    $result = mysqli_query($conn, $sql);
-
-    if ($result) {
-        $sign_up_check = True;
-        
-    }
-    return $result;
-}
-
-function delete_list($conn, $list_id, $user_id) {
-    $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
-    mysqli_query($conn, $sql2);
-
-    $sql1 = "DELETE FROM list_data WHERE list_id = $list_id";
-    mysqli_query($conn, $sql1);
-
-    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id AND user_id = $user_id";
-    mysqli_query($conn, $sql);
-
-}
-
-function getIdbyName($albumName, $artistName) {
-
-    $query = urlencode($albumName . ' ' . $artistName);
-    $data = spotify_get("search?q=" . $query . "&type=album&limit=1");
-    $album = $data['albums']['items'][0] ?? null;
-
-    return $album['id'] ?? null;
-}
-
-function update_list_data($conn, $list_id, $title, $banner_image, $description) {
-        $sql = "UPDATE list_data SET title = '$title', description = '$description', banner_image = '$banner_image' WHERE list_id = '$list_id'";
-        
-        mysqli_query($conn, $sql);
-}
-
-function get_list_data($conn, $list_id) {
-        $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
-        $result = mysqli_query($conn, $sql);
-        if (!$result) return [null, null, null];
-
-        $row = mysqli_fetch_assoc($result);
-        if (!$row) {
-            return [null, null, null];
-        }
-
-        return [
-            $row["banner_image"] ?? null,
-            $row["title"] ?? null,
-            $row["description"] ?? null
-        ];
-}
-
-function file_upload() {
-
-
-    $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
-
-    if ($filetemp !== null) {
-        $fileSize = filesize(filename: $filetemp);
-        $name = basename($_FILES['list-cover']['name']);
-        $dest = 'uploads/' . $name;
-    }
-    else {
-        $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
-    }
-    
-
-    move_uploaded_file($filetemp, $dest);  
-    if ($filetemp === null) {
-        return null;
-    }
-    return $dest;
-}
 
 if (isset($_SESSION['username'])) {
     $is_logged_in = True;
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
 
-    $list_data_array = get_list_data($conn, $list_id);
+    $list_data_array = get_list_data($list_id, $conn);
 
     $banner_image = $list_data_array[0] ?? null;
     $title        = $list_data_array[1] ?? "My Album List";
     $description  = $list_data_array[2] ?? "Description";
-    
-
 
     $sql = "INSERT INTO user_album_list (banner_image, title, description) VALUES ('$banner_image', '$title', '$description')";
 

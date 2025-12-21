@@ -1,5 +1,5 @@
 <?php
-
+$GLOBALS['connection'] = connect_local();
 function connect_local() {
 
   $servername = "localhost:3306";
