@@ -32,6 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $email = $row['email'];
       $user_id = $row['user_id'];
       $username = $row['username'];
+      $profile_img = $row['profile_img'] ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
      
       
       // check if hash from entered password is the same as in db 
@@ -42,14 +43,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['password'] = $password;
         $_SESSION['email'] = $email;
         $_SESSION['user_id'] = $user_id;
+        $_SESSION['profile_img'] = $profile_img;
 
         if ($username === 'admin') {
-          $_SESSION['is_logged_in'] = $is_logged_in;
+            $is_logged_in = true;
+            $_SESSION['is_logged_in'] = $is_logged_in;
 
           header("location:admin.php");
         }
-
-          
 
         header( "location:index.php");
       }

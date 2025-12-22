@@ -23,8 +23,6 @@ if (isset($_SESSION['username'])) {
         if ($list_name) { 
             create_list($user_id);
             add_to_list($user_id, $list_name);
-            //header("location:lists.php");
-            
         }  
     }
 
@@ -131,7 +129,7 @@ if (isset($_SESSION['username'])) {
                     <?php endif; ?>
 
 
-                    <li class="list-group-item">
+                    <li class="list-group-item d-flex justify-content-center">
                         <div class="card mb-3 my-4 d-flex justify-content-center" style="max-width: 540px;">
                             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
                                 Add List
@@ -201,6 +199,7 @@ if (isset($_SESSION['username'])) {
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <button type="submit" class="btn btn-primary">Save</button>
                         </div>
+                    </form>
                     </form>
                 </div>
 

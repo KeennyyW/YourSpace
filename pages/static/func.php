@@ -117,3 +117,23 @@ function get_user_lists($user_id) {
     $csv = $row['lists'] ?? '';
     return $csv === '' ? [] : explode(',', $csv);
 }
+
+function update_user_data($username, $profile_img, $user_id) {
+    $sql = "UPDATE users SET username = '$username', profile_img = '$profile_img' WHERE user_id = '$user_id'";
+
+    mysqli_query($GLOBALS['connection'], $sql);
+
+}
+
+
+function get_user_data($user_id) {
+    $sql = "Select * from users where user_id='$user_id'";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    $_SESSION['username'] = $row['username'];
+    $_SESSION['email'] = $row['email'];
+    $_SESSION['user_id'] = $user_id;
+    $_SESSION['profile_img'] = $row['profile_img'] ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
+
+}
