@@ -4,12 +4,23 @@ session_start();
 require '../API/spotifyAPI.php';
 require 'static/func.php';
 
+$is_logged_in = false;
 $conn = $GLOBALS['connection'];
 $list_id = $_GET['id'] ?? null;
 $user_id = $_SESSION['user_id'] ?? null;
 
+if (isset($_POST["logout"])) {
+    session_destroy();
+    header("location:lists.php?$list_id");
+}
+
+
 if (isset($_SESSION['username'])) {
-    $is_logged_in = True;
+    $sql = "SELECT * FROM user_to_lists WHERE user_id = 'user_id' AND list_id = 'list_id'";
+    if (mysqli_query($conn, $sql)) {
+        $is_logged_in = True;
+    }
+
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
 
@@ -18,6 +29,7 @@ if (isset($_SESSION['username'])) {
     $banner_image = $list_data_array[0] ?? null;
     $title        = $list_data_array[1] ?? "My Album List";
     $description  = $list_data_array[2] ?? "Description";
+    $list_id  = $list_data_array[3];
 
     $sql = "INSERT INTO user_album_list (banner_image, title, description) VALUES ('$banner_image', '$title', '$description')";
 
@@ -31,6 +43,7 @@ else {
     $list_description = "Description";
     $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg"; 
 }
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -136,6 +149,10 @@ foreach ($idArray as $id) {
                 <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
                 <?php else: ?>
                 <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
+                    <form action="index.php" method="post" class="d-inline">
+                        <label for="logout"></label>
+                        <button type="submit" name="logout" class="btn btn-primary mx-2" value="logout">Logout</button>
+                    </form>
                 <?php endif; ?>
                 <button class="navbar-toggler ms-auto" type="button"
                     data-bs-toggle="collapse"
@@ -179,12 +196,19 @@ foreach ($idArray as $id) {
                             <h1><?= htmlspecialchars($list_title)?></h1>
                             
                         </div>
-                        
-                        <div class="d-flex justify-content-center align-items-center my-4" >
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
-                            Edit Info
-                            </button>
-                        </div>
+                        <?php if ($is_logged_in): ?>
+                            <div class="d-flex justify-content-center align-items-center my-4" >
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
+                                Edit Info
+                                </button>
+                            </div>
+                        <?php else: ?>
+                            <div class="d-flex justify-content-center align-items-center my-4" >
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
+                                    Like List
+                                </button>
+                            </div>
+                        <?php endif; ?>
                         
                     </div>
                     <div class="col">

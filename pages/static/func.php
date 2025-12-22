@@ -48,13 +48,14 @@ function get_list_data($list_id, $conn) {
 
     $row = mysqli_fetch_assoc($result);
     if (!$row) {
-        return [null, null, null];
+        return [null, null, null, null];
     }
 
     return [
         $row["banner_image"] ?? null,
         $row["title"] ?? null,
-        $row["description"] ?? null
+        $row["description"] ?? null,
+        $row["list_id"] ?? null
     ];
 }
 
@@ -136,4 +137,9 @@ function get_user_data($user_id) {
     $_SESSION['user_id'] = $user_id;
     $_SESSION['profile_img'] = $row['profile_img'] ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
 
+}
+
+
+function friend_request($user1, $user2) {
+    // I want to implement friend request system here in addition the friend system
 }
