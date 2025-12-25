@@ -11,12 +11,12 @@ $user_id = $_SESSION['user_id'] ?? null;
 
 if (isset($_POST["logout"])) {
     session_destroy();
-    header("location:lists.php?$list_id");
+    header("location:lists.php?id=<?= urlencode($list_id) ?>");
 }
 
 
 if (isset($_SESSION['username'])) {
-    $sql = "SELECT * FROM user_to_lists WHERE user_id = 'user_id' AND list_id = 'list_id'";
+    $sql = "SELECT * FROM user_to_lists WHERE user_id = '$user_id' AND list_id = '$list_id'";
     if (mysqli_query($conn, $sql)) {
         $is_logged_in = True;
     }
@@ -68,9 +68,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 add_album_to_list($conn, $album_id, $list_id);
 
             } 
-            echo "not found";
+
         }
-        echo "Enter both!";
+
+    }
+
+    if (isset($_POST["like"])) {
+        like($list_id);
     }
 
     if (isset($_POST["delete"])) {
@@ -203,11 +207,13 @@ foreach ($idArray as $id) {
                                 </button>
                             </div>
                         <?php else: ?>
-                            <div class="d-flex justify-content-center align-items-center my-4" >
-                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
-                                    Like List
-                                </button>
-                            </div>
+                            <form method="POST" action="lists.php?id=<?= urlencode($list_id) ?>">
+                                <div class="d-flex justify-content-center align-items-center my-4">
+                                    <button type="submit" class="btn btn-primary" name="like" value="like">
+                                        Like List
+                                    </button>
+                                </div>
+                            </form>
                         <?php endif; ?>
                         
                     </div>

@@ -5,7 +5,8 @@ Users:
 username, 
 email,
 Password,
-user_id 
+user_id,
+profile_img
 
 
 user_to_lists:

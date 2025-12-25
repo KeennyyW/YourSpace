@@ -105,7 +105,6 @@ function create_list($user_id) {
     if ($result) {
         return True;
     }
-
 }
 
 function get_user_lists($user_id) {
@@ -142,4 +141,25 @@ function get_user_data($user_id) {
 
 function friend_request($user1, $user2) {
     // I want to implement friend request system here in addition the friend system
+}
+
+
+function popular_lists() {
+    $sql = "SELECT * FROM `user_to_lists` ORDER BY `likes` DESC LIMIT 5";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+
+    $list_data = [];
+
+    if ($result) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $list_data[] = $row["list_id"];
+        }
+    }
+    return $list_data;
+}
+
+function like($list_id) {
+    $sql = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = '$list_id'";
+    mysqli_query($GLOBALS['connection'], $sql);
+    header("lists.php?id=<?= urlencode($list_id) ?>");
 }
