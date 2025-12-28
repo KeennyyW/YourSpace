@@ -43,19 +43,24 @@ function update_list_data($conn, $list_id, $title, $banner_image, $description) 
 
 function get_list_data($list_id, $conn) {
     $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
-    $result = mysqli_query($conn, $sql);
-    if (!$result) return [null, null, null];
+    $result1 = mysqli_query($conn, $sql);
 
-    $row = mysqli_fetch_assoc($result);
-    if (!$row) {
+    $row1 = mysqli_fetch_assoc($result1);
+    if (!$row1) {
         return [null, null, null, null];
     }
 
+    $sql = "SELECT username, profile_img FROM users inner join user_to_lists on users.user_id = user_to_lists.user_id WHERE list_id = '$list_id'";
+    $result2 = mysqli_query($conn, $sql);
+    $row2 = mysqli_fetch_assoc($result2);
+
     return [
-        $row["banner_image"] ?? null,
-        $row["title"] ?? null,
-        $row["description"] ?? null,
-        $row["list_id"] ?? null
+        $row1["banner_image"] ?? null,
+        $row1["title"] ?? null,
+        $row1["description"] ?? null,
+        $row1["list_id"] ?? null,
+        $row2["username"] ?? null,
+        $row2["profile_img"] ?? null
     ];
 }
 

@@ -147,6 +147,8 @@ if (isset($_SESSION['username'])) {
                         $banner_image = $data[0] ?? "";
                         $title = $data[1] ?? "";
                         $description = $data[2] ?? "";
+                        $username = $data[4] ?? "Unknown";
+
                         ?>
 
                         <li class="list-group-item">
@@ -161,6 +163,8 @@ if (isset($_SESSION['username'])) {
                                         <div class="card-body">
                                             <h5 class="card-title"><a href="lists.php?id=<?= htmlspecialchars($popular_list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
                                             <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
+                                            <p class="card-text text-truncate">Made by: <?= htmlspecialchars($username)?></p>
+
                                         </div>
                                     </div>
                                 </div>

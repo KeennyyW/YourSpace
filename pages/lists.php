@@ -200,7 +200,7 @@ foreach ($idArray as $id) {
                             <h1><?= htmlspecialchars($list_title)?></h1>
                             
                         </div>
-                        <?php if ($is_logged_in): ?>
+                        <?php if ($is_logged_in): ?> // need a fix: needs to check if list is the list from the user that is logged in.
                             <div class="d-flex justify-content-center align-items-center my-4" >
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
                                 Edit Info
@@ -281,9 +281,11 @@ foreach ($idArray as $id) {
             </div>
         </div>
         </main>
-        
+
+
         <div class="d-flex justify-content-center">
-            <form method="POST" action="lists.php?id=<?= urlencode($list_id) ?>">
+            <label for="delete"></label>
+            <form method="POST" action="lists.php?id=<?= urlencode($list_id)  // need a fix: needs to check if list is the list from the user that is logged in. ?>">
                 <label for="delete"></label>
                 <button type="submit" class="btn btn-danger btn-lg" name="delete" value="delete">Delete List</button>
             </form>

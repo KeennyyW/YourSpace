@@ -11,6 +11,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $email = $_POST["email"];
   $password1 = $_POST["password1"];
   $password2 = $_POST["password2"];
+  $profile_img = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
 
   $sql = "Select * from users where username='$username'";
 
@@ -27,8 +28,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $hash = password_hash($password1, PASSWORD_DEFAULT);
 
       $sql = "INSERT INTO `users` ( `username`, `email`,
-                `password`) VALUES ('$username', '$email',
-                '$hash')";
+                `password`, `profile_img` ) VALUES ('$username', '$email',
+                '$hash', '$profile_img')";
 
       $result = mysqli_query($conn, $sql);
 
