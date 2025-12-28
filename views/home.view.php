@@ -1,43 +1,3 @@
-<?php
-session_start();
-require 'static/func.php';
-
-$conn = $GLOBALS['connection'];
-
-
-$popular_lists = popular_lists();
-
-if (isset($_POST["logout"])) {
-
-    session_destroy();
-    header("location:index.php");
-}
-
-if (isset($_SESSION['username'])) {
-
-    $is_logged_in = True;
-    $username = $_SESSION["username"];
-    $email = $_SESSION["email"];
-    $user_id = $_SESSION["user_id"];
-
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-        $list_name = $_POST['list-name'];
-        if ($list_name) {
-
-            create_list($user_id);
-            add_to_list($user_id, $list_name);
-        }
-        header("location:index.php");
-    }
-    $lists = get_user_lists($user_id);
-
-} else {
-    $is_logged_in = False;
-    $lists = [];
-
-}
-?>
 
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -53,7 +13,7 @@ if (isset($_SESSION['username'])) {
     <div class="container-fluid d-flex justify-content-between align-items-center">
         <?php if ($is_logged_in): ?>
             <a href="me.php" class="btn btn-primary" role="button">See Profile</a>
-            <form action="index.php" method="post" class="d-inline">
+            <form action="home.php" method="post" class="d-inline">
                 <button type="submit" name="logout" class="btn btn-primary mx-2" value="logout">Logout</button>
             </form>
         <?php else: ?>
@@ -66,10 +26,10 @@ if (isset($_SESSION['username'])) {
 
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Games</h2></a></li>
             </ul>
 
             <form class="d-flex" role="search">
@@ -100,13 +60,13 @@ if (isset($_SESSION['username'])) {
                                 <div class="card mb-3 mx-auto border-0" style="max-width: 540px;">
                                     <div class="row g-0">
                                         <div class="col-4">
-                                            <a href="lists.php?id=<?= htmlspecialchars($list_id) ?>">
+                                            <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
                                                 <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="Banner">
                                             </a>
                                         </div>
                                         <div class="col-8">
                                             <div class="card-body">
-                                                <h5 class="card-title"><a href="lists.php?id=<?= htmlspecialchars($list_id)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
+                                                <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($list_id)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
                                                 <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
                                             </div>
                                         </div>
@@ -121,15 +81,15 @@ if (isset($_SESSION['username'])) {
                     <?php endif; ?>
 
                     <?php if (!$is_logged_in): ?>
-                    <li class="list-group-item d-flex justify-content-center p-3">
-                        <a href="login.php" class="btn btn-primary" role="button">You need to Log In to add a list!</a>
-                    </li>
+                        <li class="list-group-item d-flex justify-content-center p-3">
+                            <a href="login.php" class="btn btn-primary" role="button">You need to Log In to add a list!</a>
+                        </li>
                     <?php else: ?>
-                    <li class="list-group-item d-flex justify-content-center p-3">
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            Add List
-                        </button>
-                    </li>
+                        <li class="list-group-item d-flex justify-content-center p-3">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                Add List
+                            </button>
+                        </li>
                     <?php endif; ?>
                 </ul>
             </div>
@@ -155,13 +115,13 @@ if (isset($_SESSION['username'])) {
                             <div class="card mb-3 mx-auto border-0" style="max-width: 540px;">
                                 <div class="row g-0">
                                     <div class="col-4">
-                                        <a href="lists.php?id=<?= htmlspecialchars($popular_list) ?>">
+                                        <a href="list.php?id=<?= htmlspecialchars($popular_list) ?>">
                                             <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="Banner">
                                         </a>
                                     </div>
                                     <div class="col-8">
                                         <div class="card-body">
-                                            <h5 class="card-title"><a href="lists.php?id=<?= htmlspecialchars($popular_list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
+                                            <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($popular_list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
                                             <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
                                             <p class="card-text text-truncate">Made by: <?= htmlspecialchars($username)?></p>
 
@@ -186,7 +146,7 @@ if (isset($_SESSION['username'])) {
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="index.php" method="POST">
+                    <form action="home.php" method="POST">
                         <div class="mb-3">
                             <input type="text" class="form-control" name="list-name" placeholder="List Name" required>
                         </div>

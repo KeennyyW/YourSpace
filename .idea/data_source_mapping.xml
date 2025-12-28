@@ -2,7 +2,7 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="9d81fdd8-9aac-4704-be61-085d40af57c9" />
-    <file url="file://$PROJECT_DIR$/pages/lists.php" value="9d81fdd8-9aac-4704-be61-085d40af57c9" />
+    <file url="file://$PROJECT_DIR$/pages/list.php" value="9d81fdd8-9aac-4704-be61-085d40af57c9" />
     <file url="file://$PROJECT_DIR$/pages/static/func.php" value="9d81fdd8-9aac-4704-be61-085d40af57c9" />
   </component>
 </project>

@@ -1,111 +1,3 @@
-<?php
-
-session_start();
-require '../API/spotifyAPI.php';
-require 'static/func.php';
-
-$is_logged_in = false;
-$conn = $GLOBALS['connection'];
-$list_id = $_GET['id'] ?? null;
-$user_id = $_SESSION['user_id'] ?? null;
-
-if (isset($_POST["logout"])) {
-    session_destroy();
-    header("location:lists.php?id=<?= urlencode($list_id) ?>");
-}
-
-
-if (isset($_SESSION['username'])) {
-    $sql = "SELECT * FROM user_to_lists WHERE user_id = '$user_id' AND list_id = '$list_id'";
-    if (mysqli_query($conn, $sql)) {
-        $is_logged_in = True;
-    }
-
-    $username = $_SESSION["username"];
-    $email = $_SESSION["email"];
-
-    $list_data_array = get_list_data($list_id, $conn);
-
-    $banner_image = $list_data_array[0] ?? null;
-    $title        = $list_data_array[1] ?? "My Album List";
-    $description  = $list_data_array[2] ?? "Description";
-    $list_id  = $list_data_array[3];
-
-    $sql = "INSERT INTO user_album_list (banner_image, title, description) VALUES ('$banner_image', '$title', '$description')";
-
-    $list_title = $title;
-    $list_description = $description;
-    $coverPath = $banner_image;
-
-}
-else {
-    $list_title = "My Album List";
-    $list_description = "Description";
-    $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg"; 
-}
-
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    if (isset($_POST["change"])) {
-
-        $list_title = $_POST['list-title'] ?? "List Title";
-        $list_description = $_POST['list-discription'] ?? "Description";
-        $banner_image = $_POST['list-cover'];
-
-        update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
-    }
-
-    if (isset($_POST["add"])) {
-        $add_album_name  = trim($_POST['album-name']  ?? '');
-        $add_artist_name = trim($_POST['artist-name'] ?? '');
-
-        if ($add_album_name !== '' && $add_artist_name !== '') {
-
-            $album_id = getIdbyName($add_album_name, $add_artist_name);
-
-            if ($album_id) {
-                add_album_to_list($conn, $album_id, $list_id);
-
-            } 
-
-        }
-
-    }
-
-    if (isset($_POST["like"])) {
-        like($list_id);
-    }
-
-    if (isset($_POST["delete"])) {
-        delete_list($conn, $list_id, $user_id);
-        header("location:index.php");
-    }
-}    
-
-$sql = "select album_id from list_albums where list_id = '$list_id'";
-$result = mysqli_query($conn, $sql);
-
-$idArray = [];                    
-
-while ($row = mysqli_fetch_assoc($result)) {
-    $idArray[] = $row['album_id'];   
-}
-
-$album = []; 
-foreach ($idArray as $id) {
-
-    $data = spotify_get("albums/" . urlencode($id));
-
-    $album[] = [
-        'id'     => $data['id'] ?? null,
-        'name'   => $data['name'] ?? 'Album was not found',
-        'artist' => $data['artists'][0]['name'] ?? 'Unknown',
-        'cover'  => $data['images'][0]['url'] ?? 'https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg',
-    ];
-}
-
-?>
 
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
@@ -114,7 +6,7 @@ foreach ($idArray as $id) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="csss/index.css">
+    <link rel="stylesheet" href="/css/index.css">
 
     <style>
         .cardStyle {
@@ -123,10 +15,11 @@ foreach ($idArray as $id) {
         .cardStyle:hover {
             transform: scale(1.025);
         }
-        
+
         main {
           position: relative;
           overflow: hidden;
+        }
         }
 
         main::before {
@@ -153,7 +46,7 @@ foreach ($idArray as $id) {
                 <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
                 <?php else: ?>
                 <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true"> See Profile</a>
-                    <form action="index.php" method="post" class="d-inline">
+                    <form action="home.php" method="post" class="d-inline">
                         <label for="logout"></label>
                         <button type="submit" name="logout" class="btn btn-primary mx-2" value="logout">Logout</button>
                     </form>
@@ -169,11 +62,11 @@ foreach ($idArray as $id) {
 
                 <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="index.php"><h2>Books</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Music</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Film</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Art</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Games</h2></a></li>
+                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Books</h2></a></li>
                 </ul>
 
                 <form class="d-flex" role="search">
@@ -198,7 +91,7 @@ foreach ($idArray as $id) {
                     <div class="col">
                         <div class="border rounded-3 d-flex justify-content-center align-items-center shadow " style="backdrop-filter: blur(10px);">
                             <h1><?= htmlspecialchars($list_title)?></h1>
-                            
+
                         </div>
                         <?php if ($is_logged_in): ?> // need a fix: needs to check if list is the list from the user that is logged in.
                             <div class="d-flex justify-content-center align-items-center my-4" >
@@ -207,7 +100,7 @@ foreach ($idArray as $id) {
                                 </button>
                             </div>
                         <?php else: ?>
-                            <form method="POST" action="lists.php?id=<?= urlencode($list_id) ?>">
+                            <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
                                 <div class="d-flex justify-content-center align-items-center my-4">
                                     <button type="submit" class="btn btn-primary" name="like" value="like">
                                         Like List
@@ -215,7 +108,7 @@ foreach ($idArray as $id) {
                                 </div>
                             </form>
                         <?php endif; ?>
-                        
+
                     </div>
                     <div class="col">
                     <div class="border rounded-3 p-4 shadow " style="backdrop-filter: blur(10px);">
@@ -276,8 +169,8 @@ foreach ($idArray as $id) {
                     </div>
 
                     <?php endif; ?>
-                    
-                    </div>    
+
+                    </div>
             </div>
         </div>
         </main>
@@ -285,12 +178,12 @@ foreach ($idArray as $id) {
 
         <div class="d-flex justify-content-center">
             <label for="delete"></label>
-            <form method="POST" action="lists.php?id=<?= urlencode($list_id)  // need a fix: needs to check if list is the list from the user that is logged in. ?>">
+            <form method="POST" action="list.php?id=<?= urlencode($list_id)  // need a fix: needs to check if list is the list from the user that is logged in. ?>">
                 <label for="delete"></label>
                 <button type="submit" class="btn btn-danger btn-lg" name="delete" value="delete">Delete List</button>
             </form>
         </div>
-        
+
 
         <footer class="bg-dark text-white text-center py-3 mt-auto">
             <div class="container">
@@ -306,7 +199,7 @@ foreach ($idArray as $id) {
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body" method="POST">
-                            <form action="lists.php?id=<?= urlencode($list_id) ?>" enctype="multipart/form-data" method="POST">
+                            <form action="list.php?id=<?= urlencode($list_id) ?>" enctype="multipart/form-data" method="POST">
                                 <div>
                                     <label for="list-discription" class="col-form-label"></label>
                                     <input type="text" class="form-control" id="list-title" name="list-title" placeholder="List Name">
@@ -338,7 +231,7 @@ foreach ($idArray as $id) {
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <form action="lists.php?id=<?= urlencode($list_id) ?>" method="POST"> 
+                                            <form action="list.php?id=<?= urlencode($list_id) ?>" method="POST">
                                             <div class="mb-3">
                                                 <label for="recipient-name" class="col-form-label"></label>
                                                 <input type="text" class="form-control" id="album-name1" name="album-name" placeholder="Album Name">
@@ -353,7 +246,7 @@ foreach ($idArray as $id) {
                                             </div>
                                             </form>
                                         </div>
-                                        
+
                                     </div>
                             </div>
                     </div>

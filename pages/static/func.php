@@ -166,5 +166,5 @@ function popular_lists() {
 function like($list_id) {
     $sql = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = '$list_id'";
     mysqli_query($GLOBALS['connection'], $sql);
-    header("lists.php?id=<?= urlencode($list_id) ?>");
+    header("list.php?id=<?= urlencode($list_id) ?>");
 }
