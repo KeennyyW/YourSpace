@@ -78,14 +78,14 @@
                             <div class="card h-100 shadow-sm overflow-hidden">
                                 <div class="row g-0 h-100">
                                     <div class="col-4">
-                                        <a href="lists.php?id=<?= htmlspecialchars($list_id) ?>">
+                                        <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
                                             <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid h-100 w-100 object-fit-cover" alt="<?= htmlspecialchars($description) ?>" style="min-height: 120px;">
                                         </a>
                                     </div>
                                     <div class="col-8">
                                         <div class="card-body">
                                             <h5 class="card-title">
-                                                <a href="lists.php?id=<?= htmlspecialchars($list_id)?>" class="text-decoration-none link-light stretched-link"><?= htmlspecialchars($title)?></a>
+                                                <a href="list.php?id=<?= htmlspecialchars($list_id)?>" class="text-decoration-none link-light stretched-link"><?= htmlspecialchars($title)?></a>
                                             </h5>
                                             <p class="card-text text-truncate-2 small text-secondary"><?= htmlspecialchars($description)?></p>
                                             <p class="card-text mt-auto"><small class="text-body-secondary">Last updated 3 mins ago</small></p>

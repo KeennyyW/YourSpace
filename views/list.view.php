@@ -93,7 +93,7 @@
                             <h1><?= htmlspecialchars($list_title)?></h1>
 
                         </div>
-                        <?php if ($is_logged_in): ?> // need a fix: needs to check if list is the list from the user that is logged in.
+                        <?php if ($is_logged_in): ?>
                             <div class="d-flex justify-content-center align-items-center my-4" >
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
                                 Edit Info
@@ -128,7 +128,7 @@
                         <div class="card h-100 cardStyle">
                             <?php if ($albums['id'] === null) : ?>
                             <?php else : ?>
-                        <a href="album_item.php?id=<?= htmlspecialchars($albums['id']) ?>">
+                        <a href="album.php?id=<?= htmlspecialchars($albums['id']) ?>">
                             <?php endif; ?>
                             <img src="<?= htmlspecialchars($albums['cover']) ?>" class="card-img-top" alt="...">
                         </a>
@@ -138,6 +138,9 @@
                         </div>
                         </div>
                     </div>
+
+
+
 
                     <?php endforeach; ?>
 
@@ -178,7 +181,7 @@
 
         <div class="d-flex justify-content-center">
             <label for="delete"></label>
-            <form method="POST" action="list.php?id=<?= urlencode($list_id)  // need a fix: needs to check if list is the list from the user that is logged in. ?>">
+            <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
                 <label for="delete"></label>
                 <button type="submit" class="btn btn-danger btn-lg" name="delete" value="delete">Delete List</button>
             </form>

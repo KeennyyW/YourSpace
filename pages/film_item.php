@@ -19,6 +19,8 @@ $response = $client->request('GET', 'https://api.themoviedb.org/3/movie/'+$moveI
 echo $response->getBody();
 ?> -->
 
+
+
 // I dont really know what API to use 
 
 

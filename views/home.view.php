@@ -108,7 +108,7 @@
                         $title = $data[1] ?? "";
                         $description = $data[2] ?? "";
                         $username = $data[4] ?? "Unknown";
-
+                        $user_id = $data[6] ?? NULL;
                         ?>
 
                         <li class="list-group-item">
@@ -123,7 +123,9 @@
                                         <div class="card-body">
                                             <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($popular_list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
                                             <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
-                                            <p class="card-text text-truncate">Made by: <?= htmlspecialchars($username)?></p>
+                                            <p class="card-text text-truncate"> <a href="user.php?id=<?= htmlspecialchars($user_id)?>">
+                                                    Made by: <?= htmlspecialchars($username)?> </a> </p>
+
 
                                         </div>
                                     </div>
@@ -141,7 +143,7 @@
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-add_friend($logged_user_id, $user_id);">
                     <h5 class="modal-title">Create New List</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>

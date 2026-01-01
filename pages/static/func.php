@@ -50,7 +50,7 @@ function get_list_data($list_id, $conn) {
         return [null, null, null, null];
     }
 
-    $sql = "SELECT username, profile_img FROM users inner join user_to_lists on users.user_id = user_to_lists.user_id WHERE list_id = '$list_id'";
+    $sql = "SELECT username, profile_img, users.user_id FROM users inner join user_to_lists on users.user_id = user_to_lists.user_id WHERE list_id = '$list_id'";
     $result2 = mysqli_query($conn, $sql);
     $row2 = mysqli_fetch_assoc($result2);
 
@@ -60,7 +60,9 @@ function get_list_data($list_id, $conn) {
         $row1["description"] ?? null,
         $row1["list_id"] ?? null,
         $row2["username"] ?? null,
-        $row2["profile_img"] ?? null
+        $row2["profile_img"] ?? null,
+        $row2["user_id"] ?? null
+
     ];
 }
 
@@ -143,9 +145,25 @@ function get_user_data($user_id) {
 
 }
 
+function get_other_user_data($user_id) {
+    $sql = "Select * from users where user_id='$user_id'";
+    $result = mysqli_query($GLOBALS['connection'], $sql);
+    return mysqli_fetch_assoc($result);
+}
 
-function friend_request($user1, $user2) {
-    // I want to implement friend request system here in addition the friend system
+
+function add_friend($sender_id, $receiver_id) {
+    // test against sql injection. will replace all queries later.
+    $sql = "INSERT INTO friend (user_id1, user_id2) VALUES (?, ?)";
+    $stmt = $GLOBALS['connection']->prepare($sql);
+    $stmt->bind_param("ii", $sender_id, $receiver_id);
+
+    if ($stmt->execute()) {
+        return true;
+    } else {
+        return false;
+    }
+
 }
 
 
@@ -161,6 +179,10 @@ function popular_lists() {
         }
     }
     return $list_data;
+
+
+
+
 }
 
 function like($list_id) {
