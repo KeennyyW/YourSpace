@@ -52,7 +52,7 @@
                         <?php foreach ($lists as $list_id): ?>
                             <?php
                             $data = get_list_data($list_id, $conn);
-                            $banner_image = $data[0] ?? "";
+                            $banner_image = $data[0] ?? "https://www.stellarinfo.co.in/blog/wp-content/uploads/2023/01/error-loading-mediaa.png";
                             $title = $data[1] ?? "Untitled";
                             $description = $data[2] ?? "";
                             ?>
@@ -104,8 +104,8 @@
                         <?php
 
                         $data = get_list_data($popular_list, $conn);
-                        $banner_image = $data[0] ?? "";
-                        $title = $data[1] ?? "";
+                        $banner_image = $data[0] ?? "https://www.stellarinfo.co.in/blog/wp-content/uploads/2023/01/error-loading-mediaa.png";
+                        $title = $data[1] ?? "Unknown";
                         $description = $data[2] ?? "";
                         $username = $data[4] ?? "Unknown";
                         $user_id = $data[6] ?? NULL;

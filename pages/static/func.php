@@ -190,3 +190,15 @@ function like($list_id) {
     mysqli_query($GLOBALS['connection'], $sql);
     header("list.php?id=<?= urlencode($list_id) ?>");
 }
+
+
+function check_list_owner($conn, $list_id, $user_id) {
+    $sql = "SELECT user_id FROM user_to_lists WHERE list_id = '$list_id'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+
+    if ($row && $row['user_id'] == $user_id) {
+        return true;
+    }
+    return false;
+}
