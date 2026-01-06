@@ -58,10 +58,20 @@
                         <a href="#" class="me-3 link-light fs-5"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>
-                    <form action="user.php" method="post" class="d-inline">
+                    <form action="user.php?id=<?= htmlspecialchars($user_id) ?>" method="post" class="d-inline">
                         <label for="add"></label>
                         <button type="submit" name="add" class="btn btn-primary mx-2" value="add">Add As Friend</button>
                     </form>
+                    <?php if ($flag === true) : ?>
+                        <div class="alert alert-warning mt-3 text-center" role="alert">
+                            Something went wrong!
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($success === true) : ?>
+                        <div class="alert alert-success mt-3 text-center" role="alert">
+                            Successfully added as friend!
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -82,7 +92,6 @@
                                     <div class="col-4">
                                         <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
                                             <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid h-100 w-100 object-fit-cover" alt="<?= htmlspecialchars($description) ?>" style="min-height: 120px;">
-                                        </a>
                                         </a>
                                     </div>
                                     <div class="col-8">
@@ -167,7 +176,6 @@
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="submit" name="add" class="btn btn-primary">Save</button>
                     </div>
-                </form>
                 </form>
             </div>
 

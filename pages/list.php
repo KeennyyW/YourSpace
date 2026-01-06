@@ -65,7 +65,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (isset($_POST["like"])) {
-        like($list_id);
+
+        if ($user_id) {
+            like($conn, $list_id, $user_id);
+        } else {
+            header("Location: login.php");
+            exit();
+        }
     }
 
     if ($is_owner && isset($_POST["delete"])) {

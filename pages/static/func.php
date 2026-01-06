@@ -152,17 +152,38 @@ function get_other_user_data($user_id) {
 }
 
 
+function friend_check($sender_id, $receiver_id) {
+
+    if ($sender_id != $receiver_id) {
+        $sql = "SELECT * FROM friend WHERE (user_id1 = ? AND user_id2 = ?)";
+        $stmt = $GLOBALS['connection']->prepare($sql);
+        $stmt->bind_param("ii", $sender_id, $receiver_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            return false;
+        }
+        return true;
+    }
+    return false ;
+}
+
+
 function add_friend($sender_id, $receiver_id) {
     // test against sql injection. will replace all queries later.
-    $sql = "INSERT INTO friend (user_id1, user_id2) VALUES (?, ?)";
-    $stmt = $GLOBALS['connection']->prepare($sql);
-    $stmt->bind_param("ii", $sender_id, $receiver_id);
+    if (friend_check($sender_id, $receiver_id)) {
+        $sql = "INSERT INTO friend (user_id1, user_id2) VALUES (?, ?)";
+        $stmt = $GLOBALS['connection']->prepare($sql);
+        $stmt->bind_param("ii", $sender_id, $receiver_id);
 
-    if ($stmt->execute()) {
-        return true;
-    } else {
-        return false;
+        if ($stmt->execute()) {
+            return true;
+        } else {
+            return false;
+        }
     }
+    return false;
 
 }
 
@@ -180,17 +201,31 @@ function popular_lists() {
     }
     return $list_data;
 
-
-
-
 }
 
-function like($list_id) {
-    $sql = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = '$list_id'";
-    mysqli_query($GLOBALS['connection'], $sql);
-    header("list.php?id=<?= urlencode($list_id) ?>");
-}
+function like($conn, $list_id, $user_id) {
+    // 1. Check if user is logged in
+    if ($user_id === null) {
+        return;
+    }
 
+
+    $sql_check = "SELECT * FROM list_likes WHERE user_id = '$user_id' AND list_id = '$list_id'";
+    $result = mysqli_query($conn, $sql_check);
+
+
+    if (mysqli_num_rows($result) == 0) {
+
+        $sql_insert = "INSERT INTO list_likes (user_id, list_id) VALUES ('$user_id', '$list_id')";
+        mysqli_query($conn, $sql_insert);
+
+        $sql_update = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = '$list_id'";
+        mysqli_query($conn, $sql_update);
+    }
+
+    header("Location: list.php?id=" . $list_id);
+    exit();
+}
 
 function check_list_owner($conn, $list_id, $user_id) {
     $sql = "SELECT user_id FROM user_to_lists WHERE list_id = '$list_id'";
