@@ -163,37 +163,43 @@
                 <div class="row row-cols-1 g-3">
                     <?php if (!empty($friends)): ?>
                         <?php foreach ($friends as $friend):
+
                             $friend_user_id = $friend['user_id2'];
-                            $friend_lists = get_list_data($friend_user_id, $conn);
 
-                            if (!empty($friend_lists)):
-                                foreach ($friend_lists as $list_id):
+                            $list_ids = get_user_list_ids($friend_user_id, $conn);
+
+                            if (!empty($list_ids)):
+                                foreach ($list_ids as $list_id):
                                     $data = get_list_data($list_id, $conn);
-                                    $banner_image = $data[0] ?? NULL;
-                                    $title = $data[1] ?? NULL;
-                                    $description = $data[2] ?? NULL;
-                                    ?>
 
-                                    <?php if ($banner_image && $title && $description): ?>
-                                    <div class="col">
-                                        <div class="card shadow-sm mb-3">
-                                            <div class="row g-0">
-                                                <div class="col-4">
-                                                    <img src="<?= htmlspecialchars($banner_image) ?>"
-                                                         class="img-fluid rounded-start h-100 w-100 object-fit-cover"
-                                                         alt="<?= htmlspecialchars($title) ?>">
-                                                </div>
-                                                <div class="col-8">
-                                                    <div class="card-body">
-                                                        <h5 class="card-title"><?= htmlspecialchars($title) ?></h5>
-                                                        <p class="card-text small"><?= htmlspecialchars($description) ?></p>
+                                    if ($data):
+                                        $banner_image = $data[0];
+                                        $title = $data[1];
+                                        $description = $data[2];
+                                        ?>
+
+                                        <?php if ($banner_image && $title && $description): ?>
+                                        <div class="col">
+                                            <div class="card shadow-sm mb-3">
+                                                <div class="row g-0">
+                                                    <div class="col-4">
+                                                        <img src="<?= htmlspecialchars($banner_image) ?>"
+                                                             class="img-fluid rounded-start h-100 w-100 object-fit-cover"
+                                                             alt="<?= htmlspecialchars($title) ?>">
+                                                    </div>
+                                                    <div class="col-8">
+                                                        <div class="card-body">
+                                                            <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
+                                                            <h5 class="link-light stretched-link"><?= htmlspecialchars($title) ?></h5>
+                                                            </a>
+                                                            <p class="card-text small"><?= htmlspecialchars($description) ?></p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                <?php endif; ?>
-
+                                    <?php endif; ?>
+                                    <?php endif; ?>
                                 <?php endforeach; ?>
                             <?php endif; ?>
                         <?php endforeach; ?>

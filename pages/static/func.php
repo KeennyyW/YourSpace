@@ -45,29 +45,51 @@ function update_list_data($conn, $list_id, $title, $banner_image, $description)
     mysqli_query($conn, $sql);
 }
 
-function get_list_data($list_id, $conn)
-{
-    $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
-    $result1 = mysqli_query($conn, $sql);
 
-    $row1 = mysqli_fetch_assoc($result1);
+function get_user_list_ids($user_id, $conn) {
+    $sql = "SELECT list_id FROM user_to_lists WHERE user_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $ids = [];
+    foreach ($result as $row) {
+        $ids[] = $row['list_id'];
+    }
+    return $ids;
+}
+function get_list_data($list_id, $conn) {
+
+    // data for list
+    $sql1 = "SELECT * FROM list_data WHERE list_id = ?";
+    $stmt1 = $conn->prepare($sql1);
+    $stmt1->bind_param("i", $list_id);
+    $stmt1->execute();
+    $result1 = $stmt1->get_result();
+    $row1 = $result1->fetch_assoc();
+
     if (!$row1) {
-        return [null, null, null, null];
+        return [null, null, null, null, null, null, null];
     }
 
-    $sql = "SELECT username, profile_img, users.user_id FROM users inner join user_to_lists on users.user_id = user_to_lists.user_id WHERE list_id = '$list_id'";
-    $result2 = mysqli_query($conn, $sql);
-    $row2 = mysqli_fetch_assoc($result2);
+    // data for user
+    $sql2 = "SELECT username, profile_img, users.user_id FROM users INNER JOIN user_to_lists ON users.user_id = user_to_lists.user_id WHERE list_id = ?";
+    $stmt2 = $conn->prepare($sql2);
+    $stmt2->bind_param("i", $list_id);
+    $stmt2->execute();
+    $result2 = $stmt2->get_result();
+    $row2 = $result2->fetch_assoc();
+
 
     return [
         $row1["banner_image"] ?? null,
-        $row1["title"] ?? null,
-        $row1["description"] ?? null,
-        $row1["list_id"] ?? null,
-        $row2["username"] ?? null,
-        $row2["profile_img"] ?? null,
-        $row2["user_id"] ?? null
-
+        $row1["title"]        ?? null,
+        $row1["description"]  ?? null,
+        $row1["list_id"]      ?? null,
+        $row2["username"]     ?? null,
+        $row2["profile_img"]  ?? null,
+        $row2["user_id"]      ?? null
     ];
 }
 
