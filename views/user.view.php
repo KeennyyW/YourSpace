@@ -58,10 +58,17 @@
                         <a href="#" class="me-3 link-light fs-5"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>
-                    <form action="user.php?id=<?= htmlspecialchars($user_id) ?>" method="post" class="d-inline">
+                    <?php if ($is_friend === true) : ?>
+                    <form action="user.php?id=<?= htmlspecialchars($page_user_id) ?>" method="post" class="d-inline">
                         <label for="add"></label>
-                        <button type="submit" name="add" class="btn btn-primary mx-2" value="add">Add As Friend</button>
+                        <button type="submit" name="add" class="btn btn-primary mx-2" value="add">Already your Friend</button>
                     </form>
+                    <?php else: ?>
+                        <form action="user.php?id=<?= htmlspecialchars($page_user_id) ?>" method="post" class="d-inline">
+                            <label for="add"></label>
+                            <button type="submit" name="add" class="btn btn-primary mx-2" value="add">Add As Friend</button>
+                        </form>
+                    <?php endif; ?>
                     <?php if ($flag === true) : ?>
                         <div class="alert alert-warning mt-3 text-center" role="alert">
                             Something went wrong!

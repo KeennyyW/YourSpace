@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
 <head>
@@ -52,14 +51,18 @@
         <div class="col-lg-4">
             <div class="card profile-card h-100 shadow-sm">
                 <div class="card-body text-center d-flex flex-column align-items-center justify-content-center py-4">
-                    <img src="<?= htmlspecialchars($profile_img) ?>" alt="User Profile" class="rounded-circle profile-img mb-3 border border-3 border-primary" style="width: 140px; height: 140px; object-fit: cover;">
+                    <img src="<?= htmlspecialchars($profile_img) ?>" alt="User Profile"
+                         class="rounded-circle profile-img mb-3 border border-3 border-primary"
+                         style="width: 140px; height: 140px; object-fit: cover;">
                     <h3 class="card-title mb-1"><?= htmlspecialchars($username) ?></h3>
                     <p class="text-muted small mb-3">Email: <?= htmlspecialchars($email) ?> </p>
                     <div class="social-icons mb-4">
                         <a href="#" class="me-3 link-light fs-5"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>
-                    <button class="btn btn-outline-primary btn-sm px-4" data-bs-toggle="modal" data-bs-target="#idModal">Change Profile</button>
+                    <button class="btn btn-outline-primary btn-sm px-4" data-bs-toggle="modal"
+                            data-bs-target="#idModal">Change Profile
+                    </button>
                 </div>
             </div>
         </div>
@@ -79,16 +82,20 @@
                                 <div class="row g-0 h-100">
                                     <div class="col-4">
                                         <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
-                                            <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid h-100 w-100 object-fit-cover" alt="<?= htmlspecialchars($description) ?>" style="min-height: 120px;">
+                                            <img src="<?= htmlspecialchars($banner_image) ?>"
+                                                 class="img-fluid h-100 w-100 object-fit-cover"
+                                                 alt="<?= htmlspecialchars($description) ?>" style="min-height: 120px;">
                                         </a>
                                     </div>
                                     <div class="col-8">
                                         <div class="card-body">
                                             <h5 class="card-title">
-                                                <a href="list.php?id=<?= htmlspecialchars($list_id)?>" class="text-decoration-none link-light stretched-link"><?= htmlspecialchars($title)?></a>
+                                                <a href="list.php?id=<?= htmlspecialchars($list_id) ?>"
+                                                   class="text-decoration-none link-light stretched-link"><?= htmlspecialchars($title) ?></a>
                                             </h5>
-                                            <p class="card-text text-truncate-2 small text-secondary"><?= htmlspecialchars($description)?></p>
-                                            <p class="card-text mt-auto"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                                            <p class="card-text text-truncate-2 small text-secondary"><?= htmlspecialchars($description) ?></p>
+                                            <p class="card-text mt-auto"><small class="text-body-secondary">Last updated
+                                                    3 mins ago</small></p>
                                         </div>
                                     </div>
                                 </div>
@@ -104,7 +111,8 @@
                 <?php endif; ?>
                 <li class="list-group-item d-flex justify-content-center">
                     <div class="card mb-3 my-4 d-flex justify-content-center" style="max-width: 540px;">
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#exampleModal">
                             Add List
                         </button>
                     </div>
@@ -117,21 +125,35 @@
         <div class="col-lg-4">
             <h4 class="border-bottom pb-2 mb-4">Friends</h4>
             <div class="vstack gap-2">
-                <?php for($i=0; $i<5; $i++): ?>
-                    <div class="card border-0 bg-body-tertiary">
-                        <div class="card-body d-flex align-items-center p-2">
-                            <img src="https://randomuser.me/api/portraits/thumb/women/<?= $i+10 ?>.jpg" class="rounded-circle me-3" width="45" height="45">
-                            <div class="flex-grow-1">
-                                <h6 class="mb-0 small fw-bold">Friend Name <?= $i+1 ?></h6>
-                                <div class="d-flex align-items-center">
-                                    <span class="bg-success rounded-circle me-1" style="width: 8px; height: 8px;"></span>
-                                    <small class="text-muted" style="font-size: 0.7rem;">Online</small>
+                <?php if (!empty($friends)): ?>
+                    <?php foreach ($friends as $friend):
+                        $friend_user_id = $friend['user_id2'];
+                        $userdata = get_other_user_data($friend_user_id);
+                        if ($userdata) {
+                            $username = $userdata['username'];
+                            $profile_img = $userdata['profile_img'];
+                        }
+                        ?>
+
+
+                        <div class="card border-0 bg-body-tertiary">
+                            <div class="card-body d-flex align-items-center p-2">
+                                <img src="<?= htmlspecialchars($profile_img) ?>" class="rounded-circle me-3" width="45"
+                                     height="45">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0 small fw-bold"><?= htmlspecialchars($username) ?></h6>
+                                    <div class="d-flex align-items-center">
+                                        <span class="bg-success rounded-circle me-1"
+                                              style="width: 8px; height: 8px;"></span>
+                                        <small class="text-muted" style="font-size: 0.7rem;">Online</small>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="btn btn-sm btn-link text-secondary"><i class="bi bi-chat-dots"></i></button>
                         </div>
-                    </div>
-                <?php endfor; ?>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="d-flex align-items-center justify-content-center h-100"> You dont have any friends</p>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -139,24 +161,43 @@
             <h4 class="border-bottom pb-2 mb-4">Friend Lists</h4>
             <div class="card border-0 bg-transparent">
                 <div class="row row-cols-1 g-3">
-                    <?php for($i=0; $i<3; $i++): ?>
-                        <div class="col">
-                            <div class="card shadow-sm">
-                                <div class="row g-0">
-                                    <div class="col-4">
-                                        <img src="https://picsum.photos/400/300?random=<?= $i ?>" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="...">
-                                    </div>
-                                    <div class="col-8">
-                                        <div class="card-body">
-                                            <h5 class="card-title">Friend's Curated List</h5>
-                                            <p class="card-text small">This is a static placeholder for a friend's list description to match the layout.</p>
-                                            <p class="card-text"><small class="text-body-secondary">Last updated 1 hour ago</small></p>
+                    <?php if (!empty($friends)): ?>
+                        <?php foreach ($friends as $friend):
+                            $friend_user_id = $friend['user_id2'];
+                            $friend_lists = get_list_data($friend_user_id, $conn);
+
+                            if (!empty($friend_lists)):
+                                foreach ($friend_lists as $list_id):
+                                    $data = get_list_data($list_id, $conn);
+                                    $banner_image = $data[0] ?? NULL;
+                                    $title = $data[1] ?? NULL;
+                                    $description = $data[2] ?? NULL;
+                                    ?>
+
+                                    <?php if ($banner_image && $title && $description): ?>
+                                    <div class="col">
+                                        <div class="card shadow-sm mb-3">
+                                            <div class="row g-0">
+                                                <div class="col-4">
+                                                    <img src="<?= htmlspecialchars($banner_image) ?>"
+                                                         class="img-fluid rounded-start h-100 w-100 object-fit-cover"
+                                                         alt="<?= htmlspecialchars($title) ?>">
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title"><?= htmlspecialchars($title) ?></h5>
+                                                        <p class="card-text small"><?= htmlspecialchars($description) ?></p>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endfor; ?>
+                                <?php endif; ?>
+
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -184,7 +225,8 @@
                     </div>
                     <div>
                         <label for="profile_img" class="col-form-label"></label>
-                        <input type="text" class="form-control" id="profile_img" name="profile_img" placeholder="Image Link">
+                        <input type="text" class="form-control" id="profile_img" name="profile_img"
+                               placeholder="Image Link">
                     </div>
                     <div class="modal-footer my-4">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -207,7 +249,8 @@
                 <form action="home.php" method="POST">
                     <div class="mb-3">
                         <label for="list-name1" class="col-form-label"></label>
-                        <input type="text" class="form-control" id="list-name1" name="list-name" placeholder="List Name">
+                        <input type="text" class="form-control" id="list-name1" name="list-name"
+                               placeholder="List Name">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

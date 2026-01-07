@@ -2,7 +2,8 @@
 require '../DB/db_connect.php';
 $conn = $GLOBALS['connection'];
 
-function add_album_to_list($conn, $album_id, $list_id,) {
+function add_album_to_list($conn, $album_id, $list_id)
+{
 
     $sql = "INSERT INTO `list_albums` (`list_id`, `album_id`) VALUES ('$list_id', '$album_id')";
     $result = mysqli_query($conn, $sql);
@@ -14,7 +15,8 @@ function add_album_to_list($conn, $album_id, $list_id,) {
     return $result;
 }
 
-function delete_list($conn, $list_id, $user_id) {
+function delete_list($conn, $list_id, $user_id)
+{
     $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
     mysqli_query($conn, $sql2);
 
@@ -26,7 +28,8 @@ function delete_list($conn, $list_id, $user_id) {
 
 }
 
-function getIdbyName($albumName, $artistName) {
+function getIdbyName($albumName, $artistName)
+{
 
     $query = urlencode($albumName . ' ' . $artistName);
     $data = spotify_get("search?q=" . $query . "&type=album&limit=1");
@@ -35,13 +38,15 @@ function getIdbyName($albumName, $artistName) {
     return $album['id'] ?? null;
 }
 
-function update_list_data($conn, $list_id, $title, $banner_image, $description) {
+function update_list_data($conn, $list_id, $title, $banner_image, $description)
+{
     $sql = "UPDATE list_data SET title = '$title', description = '$description', banner_image = '$banner_image' WHERE list_id = '$list_id'";
 
     mysqli_query($conn, $sql);
 }
 
-function get_list_data($list_id, $conn) {
+function get_list_data($list_id, $conn)
+{
     $sql = "SELECT * FROM list_data WHERE list_id = '$list_id'";
     $result1 = mysqli_query($conn, $sql);
 
@@ -66,7 +71,8 @@ function get_list_data($list_id, $conn) {
     ];
 }
 
-function file_upload() {
+function file_upload()
+{
 
 
     $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
@@ -75,8 +81,7 @@ function file_upload() {
         $fileSize = filesize(filename: $filetemp);
         $name = basename($_FILES['list-cover']['name']);
         $dest = 'uploads/' . $name;
-    }
-    else {
+    } else {
         $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
     }
 
@@ -88,7 +93,8 @@ function file_upload() {
     return $dest;
 }
 
-function add_to_list($user_id, $list_name) {
+function add_to_list($user_id, $list_name)
+{
 
     $sql = "SELECT * FROM `user_to_lists` WHERE `user_id` = '$user_id' ORDER BY `list_id` DESC LIMIT 1";
     $result = mysqli_query($GLOBALS['connection'], $sql);
@@ -104,7 +110,8 @@ function add_to_list($user_id, $list_name) {
 
 }
 
-function create_list($user_id) {
+function create_list($user_id)
+{
 
     $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
     $result = mysqli_query($GLOBALS['connection'], $sql);
@@ -114,7 +121,8 @@ function create_list($user_id) {
     }
 }
 
-function get_user_lists($user_id) {
+function get_user_lists($user_id)
+{
     $sql = "SELECT GROUP_CONCAT(list_id) AS lists
                 FROM user_to_lists
                 WHERE user_id = '$user_id'";
@@ -125,7 +133,8 @@ function get_user_lists($user_id) {
     return $csv === '' ? [] : explode(',', $csv);
 }
 
-function update_user_data($username, $profile_img, $user_id) {
+function update_user_data($username, $profile_img, $user_id)
+{
     $sql = "UPDATE users SET username = '$username', profile_img = '$profile_img' WHERE user_id = '$user_id'";
 
     mysqli_query($GLOBALS['connection'], $sql);
@@ -133,7 +142,8 @@ function update_user_data($username, $profile_img, $user_id) {
 }
 
 
-function get_user_data($user_id) {
+function get_user_data($user_id)
+{
     $sql = "Select * from users where user_id='$user_id'";
     $result = mysqli_query($GLOBALS['connection'], $sql);
     $row = mysqli_fetch_assoc($result);
@@ -145,50 +155,70 @@ function get_user_data($user_id) {
 
 }
 
-function get_other_user_data($user_id) {
+function get_other_user_data($user_id)
+{
     $sql = "Select * from users where user_id='$user_id'";
     $result = mysqli_query($GLOBALS['connection'], $sql);
     return mysqli_fetch_assoc($result);
 }
 
 
-function friend_check($sender_id, $receiver_id) {
+function friend_check($sender_id, $receiver_id)
+{
 
-    if ($sender_id != $receiver_id) {
-        $sql = "SELECT * FROM friend WHERE (user_id1 = ? AND user_id2 = ?)";
-        $stmt = $GLOBALS['connection']->prepare($sql);
-        $stmt->bind_param("ii", $sender_id, $receiver_id);
-        $stmt->execute();
-        $result = $stmt->get_result();
 
-        if ($result->num_rows > 0) {
-            return false;
-        }
+    $sql = "SELECT * FROM friend WHERE (user_id1 = ? AND user_id2 = ?)";
+    $stmt = $GLOBALS['connection']->prepare($sql);
+    $stmt->bind_param("ii", $sender_id, $receiver_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
         return true;
-    }
-    return false ;
-}
-
-
-function add_friend($sender_id, $receiver_id) {
-    // test against sql injection. will replace all queries later.
-    if (friend_check($sender_id, $receiver_id)) {
-        $sql = "INSERT INTO friend (user_id1, user_id2) VALUES (?, ?)";
-        $stmt = $GLOBALS['connection']->prepare($sql);
-        $stmt->bind_param("ii", $sender_id, $receiver_id);
-
-        if ($stmt->execute()) {
-            return true;
-        } else {
-            return false;
-        }
     }
     return false;
 
+
 }
 
 
-function popular_lists() {
+function add_friend($sender_id, $receiver_id)
+{
+    if ($sender_id != $receiver_id) {
+        if (!friend_check($sender_id, $receiver_id)) {
+            $sql = "INSERT INTO friend (user_id1, user_id2) VALUES (?, ?)";
+            $stmt = $GLOBALS['connection']->prepare($sql);
+            $stmt->bind_param("ii", $sender_id, $receiver_id);
+
+            if ($stmt->execute()) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    return false;
+}
+
+function fetch_friends($user_id)
+{
+    $sql = "SELECT user_id2 FROM friend WHERE (user_id1 = ?)";
+    $stmt = $GLOBALS['connection']->prepare($sql);
+    $stmt->bind_param("i", $user_id);
+
+    if ($stmt->execute()) {
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+
+    } else {
+        return false;
+    }
+}
+
+
+function popular_lists()
+{
     $sql = "SELECT * FROM `user_to_lists` ORDER BY `likes` DESC LIMIT 5";
     $result = mysqli_query($GLOBALS['connection'], $sql);
 
@@ -203,7 +233,8 @@ function popular_lists() {
 
 }
 
-function like($conn, $list_id, $user_id) {
+function like($conn, $list_id, $user_id)
+{
     // 1. Check if user is logged in
     if ($user_id === null) {
         return;
@@ -227,7 +258,8 @@ function like($conn, $list_id, $user_id) {
     exit();
 }
 
-function check_list_owner($conn, $list_id, $user_id) {
+function check_list_owner($conn, $list_id, $user_id)
+{
     $sql = "SELECT user_id FROM user_to_lists WHERE list_id = '$list_id'";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);

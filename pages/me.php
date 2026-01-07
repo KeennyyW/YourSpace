@@ -17,6 +17,13 @@ if (isset($_SESSION['username'])) {
     $profile_img = $_SESSION['profile_img'];
     $lists = get_user_lists($user_id);
 }
+$friends = NULL;
+if (fetch_friends($user_id)) {
+    $friends = fetch_friends($user_id);
+}
+
+
+
 
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
