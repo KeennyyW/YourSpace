@@ -223,6 +223,19 @@ function add_friend($sender_id, $receiver_id)
     return false;
 }
 
+function remove_friend($sender_id, $receiver_id) {
+    if (friend_check($sender_id, $receiver_id)) {
+        $sql = "DELETE FROM friend WHERE (user_id1 = ? AND user_id2 = ?)";
+        $stmt = $GLOBALS['connection']->prepare($sql);
+        $stmt->bind_param("ii",$sender_id, $receiver_id);
+        if ($stmt->execute()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+
 function fetch_friends($user_id)
 {
     $sql = "SELECT user_id2 FROM friend WHERE (user_id1 = ?)";

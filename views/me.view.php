@@ -135,21 +135,22 @@
                         }
                         ?>
 
-
-                        <div class="card border-0 bg-body-tertiary">
-                            <div class="card-body d-flex align-items-center p-2">
-                                <img src="<?= htmlspecialchars($profile_img) ?>" class="rounded-circle me-3" width="45"
-                                     height="45">
-                                <div class="flex-grow-1">
-                                    <h6 class="mb-0 small fw-bold"><?= htmlspecialchars($username) ?></h6>
-                                    <div class="d-flex align-items-center">
+                        <a href="user.php?id=<?= htmlspecialchars($friend_user_id) ?>" style="all: unset; cursor: pointer; display: inline-block;">
+                        <div class="card border-0 bg-body-tertiary ">
+                                <div class="card-body d-flex align-items-center p-2">
+                                    <img src="<?= htmlspecialchars($profile_img) ?>" class="rounded-circle me-3" width="45"
+                                         height="45">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0 small fw-bold"><?= htmlspecialchars($username) ?></h6>
+                                        <div class="d-flex align-items-center">
                                         <span class="bg-success rounded-circle me-1"
                                               style="width: 8px; height: 8px;"></span>
-                                        <small class="text-muted" style="font-size: 0.7rem;">Online</small>
+                                            <small class="text-muted" style="font-size: 0.7rem;">Online</small>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <p class="d-flex align-items-center justify-content-center h-100"> You dont have any friends</p>

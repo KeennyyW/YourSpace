@@ -59,10 +59,12 @@
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>
                     <?php if ($is_friend === true) : ?>
-                    <form action="user.php?id=<?= htmlspecialchars($page_user_id) ?>" method="post" class="d-inline">
-                        <label for="add"></label>
-                        <button type="submit" name="add" class="btn btn-primary mx-2" value="add">Already your Friend</button>
-                    </form>
+
+                        <form action="user.php?id=<?= htmlspecialchars($page_user_id) ?>" method="post" class="d-inline">
+                            <label for="add"></label>
+                            <button type="submit" name="remove" class="btn btn-primary mx-2" value="remove">Remove Friend</button>
+                        </form>
+
                     <?php else: ?>
                         <form action="user.php?id=<?= htmlspecialchars($page_user_id) ?>" method="post" class="d-inline">
                             <label for="add"></label>
@@ -74,9 +76,10 @@
                             Something went wrong!
                         </div>
                     <?php endif; ?>
-                    <?php if ($success === true) : ?>
+                    <?php if (isset($_SESSION['toast_msg']) === true) : ?>
                         <div class="alert alert-success mt-3 text-center" role="alert">
-                            Successfully added as friend!
+                            <?= $_SESSION['toast_msg']; ?>
+                            <?php unset($_SESSION['toast_msg']); ?>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -189,6 +192,7 @@
         </div>
     </div>
 </div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -11,7 +11,8 @@ $username = "Guest";
 $profile_img = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
 $lists = [];
 $flag = false;
-$success = false;
+$add_success = false;
+$remove_success = false;
 $is_friend = false;
 
 
@@ -34,11 +35,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST["add"])) {
         if ($logged_user_id && $page_user_id && add_friend($logged_user_id, $page_user_id)) {
 
+            $_SESSION['toast_msg'] = "Successfully added as friend!";
             header("location: user.php?id=$page_user_id");
-            $success = true;
+            exit();
 
         } else {
             $flag = true;
+        }
+    }
+    if (isset($_POST["remove"])) {
+        if ($logged_user_id && $page_user_id && remove_friend($logged_user_id, $page_user_id)) {
+
+            $_SESSION['toast_msg'] = "Successfully removed friend!";
+            header("location: user.php?id=$page_user_id");
+            exit();
+
         }
     }
 }
