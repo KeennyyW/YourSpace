@@ -15,36 +15,28 @@
 
         <section class="col-12 col-lg-6 mt-4 mt-lg-0">
             <div class="card w-100">
-                <h4 class="text-center my-4 text-white">Trending Lists</h4>
+                <h4 class="text-center my-4 text-white">Search result for <?= htmlspecialchars($searchTerm)?></h4>
 
                 <ul class="list-group list-group-flush">
                     <?php foreach ($lists as $list): ?>
                         <?php
 
-                        $data = get_list_data($list, $conn);
-                        $banner_image = $data[0] ?? "https://www.stellarinfo.co.in/blog/wp-content/uploads/2023/01/error-loading-mediaa.png";
-                        $title = $data[1] ?? "Unknown";
-                        $description = $data[2] ?? "";
-                        $username = $data[4] ?? "Unknown";
-                        $user_id = $data[6] ?? NULL;
                         ?>
 
                         <li class="list-group-item">
                             <div class="card mb-3 mx-auto border-0" style="max-width: 540px;">
                                 <div class="row g-0">
                                     <div class="col-4">
-                                        <a href="list.php?id=<?= htmlspecialchars($popular_list) ?>">
+                                        <a href="list.php?id=<?= htmlspecialchars($list) ?>">
                                             <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="Banner">
                                         </a>
                                     </div>
                                     <div class="col-8">
                                         <div class="card-body">
-                                            <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($popular_list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
+                                            <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
                                             <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
                                             <p class="card-text text-truncate"> <a href="user.php?id=<?= htmlspecialchars($user_id)?>">
                                                     Made by: <?= htmlspecialchars($username)?> </a> </p>
-
-
                                         </div>
                                     </div>
                                 </div>
