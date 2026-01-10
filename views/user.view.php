@@ -10,43 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid d-flex justify-content-between align-items-center">
-        <?php if ($is_logged_in): ?>
-            <a href="me.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">See Profile</a>
-            <form action="home.php" method="post" class="d-inline">
-                <label for="logout"></label>
-                <button type="submit" name="logout" class="btn btn-primary mx-2" value="logout">Logout</button>
-            </form>
-        <?php else: ?>
-            <a href="login.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Login</a>
-        <?php endif; ?>
-        <button class="navbar-toggler ms-auto" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-controls="mainNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.php"><h2>Games</h2></a></li>
-            </ul>
-
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-dark" type="submit">Search</button>
-            </form>
-        </div>
-
-    </div>
-</nav>
-
+<?php include "../views/nav.view.php"; ?>
 <main class="container my-5">
     <div class="row g-4 mb-5">
         <div class="col-lg-4">

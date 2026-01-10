@@ -9,36 +9,7 @@
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid d-flex justify-content-between align-items-center">
-        <a href="login.html" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Sign Up</a>
-        <button class="navbar-toggler ms-auto" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-controls="mainNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav flex-row mx-auto">
-                <li class="nav-item mx-2"><a class="nav-link" href="home.html"><h2>Music</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.html"><h2>Film</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.html"><h2>Art</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.html"><h2>Games</h2></a></li>
-                <li class="nav-item mx-2"><a class="nav-link" href="home.html"><h2>Books</h2></a></li>
-            </ul>
-
-            <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-dark" type="submit">Search</button>
-            </form>
-        </div>
-
-    </div>
-</nav>
-
+<?php include "../views/nav.view.php"; ?>
 <main class="container my-5 border border-secondary rounded-3 p-4">
     <div class="container my-4">
         <div class="d-flex justify-content-center ">

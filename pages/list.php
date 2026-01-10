@@ -8,6 +8,7 @@ $conn = $GLOBALS['connection'];
 $list_id = $_GET['id'] ?? null;
 $user_id = $_SESSION['user_id'] ?? null;
 $is_owner = false;
+$is_logged_in = false;
 
 if (isset($_POST["logout"])) {
     session_destroy();
@@ -16,6 +17,7 @@ if (isset($_POST["logout"])) {
 
 if (isset($_SESSION['username'])) {
 
+    $is_logged_in = True;
     $is_owner = check_list_owner($conn, $list_id, $user_id);
 
     $username = $_SESSION["username"];

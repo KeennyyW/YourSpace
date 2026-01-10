@@ -270,11 +270,9 @@ function popular_lists()
 
 function like($conn, $list_id, $user_id)
 {
-    // 1. Check if user is logged in
     if ($user_id === null) {
         return;
     }
-
 
     $sql_check = "SELECT * FROM list_likes WHERE user_id = '$user_id' AND list_id = '$list_id'";
     $result = mysqli_query($conn, $sql_check);
@@ -303,4 +301,22 @@ function check_list_owner($conn, $list_id, $user_id)
         return true;
     }
     return false;
+}
+
+
+
+function get_lists_by_query($query) {
+
+    $sql = "SELECT * FROM list_data WHERE title LIKE ? ";
+
+    $stmt = $GLOBALS['connection']->prepare($sql);
+
+    $stmt->bind_param("s", $query);
+
+    if ($stmt->execute()) {
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    } else {
+        return false;
+    }
 }
