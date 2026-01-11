@@ -47,34 +47,32 @@
             </div>
         </div>
 
-        <div class="container my-4">
-            <div class="row">
-                <div class="col">
-                    <div class="border rounded-3 d-flex justify-content-center align-items-center shadow " style="backdrop-filter: blur(10px);">
-                        <h1><?= htmlspecialchars($list_title)?></h1>
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
 
+                    <div class="border rounded-3 p-4 mb-4 shadow text-center" style="backdrop-filter: blur(10px);">
+                        <h1 class="mb-0"><?= htmlspecialchars($list_title) ?></h1>
                     </div>
-                    <?php if ($is_owner): ?>
-                        <div class="d-flex justify-content-center align-items-center my-4" >
+
+                    <div class="text-center mb-4">
+                        <?php if ($is_owner): ?>
                             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
                                 Edit Info
                             </button>
-                        </div>
-                    <?php else: ?>
-                        <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
-                            <div class="d-flex justify-content-center align-items-center my-4">
+                        <?php else: ?>
+                            <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
                                 <button type="submit" class="btn btn-primary" name="like" value="like">
                                     Like List
                                 </button>
-                            </div>
-                        </form>
-                    <?php endif; ?>
-
-                </div>
-                <div class="col">
-                    <div class="border rounded-3 p-4 shadow " style="backdrop-filter: blur(10px);">
-                        <p><?= htmlspecialchars($list_description)?></p>
+                            </form>
+                        <?php endif; ?>
                     </div>
+
+                    <div class="border rounded-3 p-4 shadow mb-5 text-center" style="backdrop-filter: blur(10px);">
+                        <p class="mb-0"><?= htmlspecialchars($list_description) ?></p>
+                    </div>
+
                 </div>
             </div>
         </div>

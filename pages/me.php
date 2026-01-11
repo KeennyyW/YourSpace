@@ -29,7 +29,12 @@ if (fetch_friends($user_id)) {
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (isset($_POST["change"])) {
-        $username = $_POST['username'] ?? "$username";
+        if ($_POST['username'] == "") {
+            $username = $username;
+        }
+        else {
+            $username = $_POST['username'] ?? "$username";
+        }
         $profile_img = $_POST['profile_img'] ?? "$profile_img";
 
         update_user_data($username, $profile_img, $user_id);

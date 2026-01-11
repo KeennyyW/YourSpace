@@ -1,19 +1,48 @@
-
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/index.css">
+
+    <style>
+
+        main {
+            position: relative;
+            overflow: hidden;
+        }
+
+        main::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-image: url('<?= htmlspecialchars($coverUrl) ?>');
+            background-size: cover;
+            background-position: center;
+            filter: blur(20px) brightness(0.4);
+            z-index: 0;
+        }
+
+        main > * {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+
 </head>
 <body>
 <?php include "../views/nav.view.php"; ?>
 <main class="container my-5 border border-secondary rounded-3 p-4">
     <div class="container my-4">
         <div class="d-flex justify-content-center ">
-            <img src="<?= htmlspecialchars($coverUrl) ?>" alt="example image" class="rounded-3 shadow " style="width: 60%;">
+            <img src="<?= htmlspecialchars($coverUrl) ?>" alt="example image" class="rounded-3 shadow "
+                 style="width: 60%;">
         </div>
     </div>
 
@@ -34,70 +63,14 @@
         <div class="row">
             <div class="col">
                 <div class="border rounded-3 d-flex justify-content-center align-items-center">
-                    <h1><?= htmlspecialchars($artistName)?></h1>
+                    <h1><?= htmlspecialchars($artistName) ?></h1>
                 </div>
             </div>
 
         </div>
         <div class="row my-4">
             <div class="col">
-                <div class="border rounded-3 d-flex justify-content-center align-items-center">
-                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                    <div class="col-md-6">
-                        <div class="rating-card p-4 d-flex justify-content-center align-items-center">
-                            <div class="star-rating animated-stars">
-                                <input type="radio" id="star5" name="rating" value="5">
-                                <label for="star5" class="bi bi-star-fill"></label>
-                                <input type="radio" id="star4" name="rating" value="4">
-                                <label for="star4" class="bi bi-star-fill"></label>
-                                <input type="radio" id="star3" name="rating" value="3">
-                                <label for="star3" class="bi bi-star-fill"></label>
-                                <input type="radio" id="star2" name="rating" value="2">
-                                <label for="star2" class="bi bi-star-fill"></label>
-                                <input type="radio" id="star1" name="rating" value="1">
-                                <label for="star1" class="bi bi-star-fill"></label>
-                            </div>
 
-                        </div>
-                    </div>
-
-                    <style>
-                        .star-rating {
-                            direction: rtl;
-                            display: inline-block;
-                            cursor: pointer;
-                        }
-
-                        .star-rating input {
-                            display: none;
-                        }
-
-                        .star-rating label {
-                            color: #ddd;
-                            font-size: 24px;
-                            padding: 0 2px;
-                            cursor: pointer;
-                            transition: all 0.2s ease;
-                        }
-
-                        .star-rating label:hover,
-                        .star-rating label:hover~label,
-                        .star-rating input:checked~label {
-                            color: #ffc107;
-                        }
-                    </style>
-
-                    <script>
-                        document.querySelectorAll('.star-rating:not(.readonly) label').forEach(star => {
-                            star.addEventListener('click', function() {
-                                this.style.transform = 'scale(1.2)';
-                                setTimeout(() => {
-                                    this.style.transform = 'scale(1)';
-                                }, 200);
-                            });
-                        });
-                    </script>
-                </div>
             </div>
 
         </div>
@@ -118,7 +91,11 @@
             </div>
 
         </div>
-        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/<?= htmlspecialchars($albumId)?>?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" class="my-4 "></iframe>
+        <iframe data-testid="embed-iframe" style="border-radius:12px"
+                src="https://open.spotify.com/embed/album/<?= htmlspecialchars($albumId) ?>?utm_source=generator"
+                width="100%" height="352" frameBorder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"
+                class="my-4 "></iframe>
 </main>
 <footer class="bg-dark text-white text-center py-3 mt-auto">
     <div class="container">
@@ -126,7 +103,9 @@
     </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
 </html>
 

@@ -3,6 +3,10 @@
 require '../API/spotifyAPI.php';
 
 $albumId = $_GET['id'] ?? null;
+$is_logged_in = false;
+if (isset($_SESSION['username'])) {
+    $is_logged_in = true;
+}
 
 // get album via the album endpoint 
 
