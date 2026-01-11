@@ -84,7 +84,13 @@
                     <?php foreach ($album as $albums): ?>
 
                         <div class="col">
-                            <div class="card h-100 cardStyle">
+                            <div class="card h-100 cardStyle position-relative">
+                                <?php if ($is_owner): ?>
+                                <form action="list.php?id=<?= urlencode($list_id) ?>" method="POST" class="position-absolute top-0 end-0 m-2" style="z-index: 10;">
+                                    <input type="hidden" name="album_id" value="<?= htmlspecialchars($albums['id']) ?>">
+                                    <button type="button" class="btn btn-danger">Remove</button>
+                                </form>
+                                <?php endif; ?>
                                 <?php if ($albums['id'] === null) : ?>
                                 <?php else : ?>
                                 <a href="album.php?id=<?= htmlspecialchars($albums['id']) ?>">

@@ -52,6 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $banner_image = $_POST['list-cover'];
 
         update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
+        header("Location: list.php?id=$list_id");
+        exit();
     }
 
     if ($is_owner && isset($_POST["add"])) {
@@ -62,8 +64,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $album_id = getIdbyName($add_album_name, $add_artist_name);
             if ($album_id) {
                 add_album_to_list($conn, $album_id, $list_id);
+
+                header("Location: list.php?id=$list_id");
+                exit();
             }
         }
+
     }
 
     if (isset($_POST["like"])) {
