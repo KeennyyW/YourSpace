@@ -10,7 +10,6 @@ $lists = get_lists_by_query($sqlWildcard);
 
 if (isset($_SESSION['username'])) {
     $is_logged_in = true;
-
 }
 
 

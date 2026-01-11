@@ -1,11 +1,11 @@
-
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YourSpace</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
@@ -15,34 +15,52 @@
 
         <section class="col-12 col-lg-6 mt-4 mt-lg-0">
             <div class="card w-100">
-                <h4 class="text-center my-4 text-white">Search result for <?= htmlspecialchars($searchTerm)?></h4>
+                <h4 class="text-center my-4 text-white">Search result for <?= htmlspecialchars($searchTerm) ?></h4>
 
                 <ul class="list-group list-group-flush">
-                    <?php foreach ($lists as $list): ?>
+                    <?php if (!empty($lists)): ?>
+                    <?php foreach ($lists as $row): ?>
                         <?php
 
+                        $list_id = $row['list_id'];
+                        $data = get_list_data($list_id, $conn);
+                        $banner_image = $data[0] ?? "https://path-to-error-img.png";
+                        $title = $data[1] ?? "Untitled";
+                        $description = $data[2] ?? "";
+                        $username = $data[4] ?? "Unknown";
+                        $user_id = $data[6] ?? null;
                         ?>
 
-                        <li class="list-group-item">
-                            <div class="card mb-3 mx-auto border-0" style="max-width: 540px;">
+                        <li class="list-group-item card">
+                            <div class="card mb-3 mx-auto " style="max-width: 540px;">
                                 <div class="row g-0">
-                                    <div class="col-4">
-                                        <a href="list.php?id=<?= htmlspecialchars($list) ?>">
-                                            <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="Banner">
+                                    <div class="col-md-4">
+                                        <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
+                                            <img src="<?= htmlspecialchars($banner_image) ?>"
+                                                 class="img-fluid rounded-start w-100 h-100 object-fit-cover"
+                                                 alt="Banner">
                                         </a>
                                     </div>
                                     <div class="col-8">
                                         <div class="card-body">
-                                            <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($list)?>" class="text-decoration-none link-light"><?= htmlspecialchars($title)?></a></h5>
-                                            <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
-                                            <p class="card-text text-truncate"> <a href="user.php?id=<?= htmlspecialchars($user_id)?>">
-                                                    Made by: <?= htmlspecialchars($username)?> </a> </p>
+                                            <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($list_id) ?>"
+                                                                      class="text-decoration-none link-light"><?= htmlspecialchars($title) ?></a>
+                                            </h5>
+                                            <p class="card-text text-truncate"><?= htmlspecialchars($description) ?></p>
+                                            <p class="card-text text-truncate"><a
+                                                        href="user.php?id=<?= htmlspecialchars($user_id) ?>">
+                                                    Made by: <?= htmlspecialchars($username) ?> </a></p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </li>
                     <?php endforeach; ?>
+                    <?php else: ?>
+                        <li class="list-group-item text-center p-5">
+                            <p class="mb-0">No lists found.</p>
+                        </li>
+                    <?php endif; ?>
                 </ul>
             </div>
 
@@ -79,6 +97,8 @@
     </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
 </html>

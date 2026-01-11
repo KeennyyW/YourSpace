@@ -27,9 +27,9 @@
                             $description = $data[2] ?? "";
                             ?>
                             <li class="list-group-item">
-                                <div class="card mb-3 mx-auto border-0" style="max-width: 540px;">
+                                <div class="card mb-3 mx-auto " style="max-width: 540px;">
                                     <div class="row g-0">
-                                        <div class="col-4">
+                                        <div class="col-md-4">
                                             <a href="list.php?id=<?= htmlspecialchars($list_id) ?>">
                                                 <img src="<?= htmlspecialchars($banner_image) ?>" class="img-fluid rounded-start w-100 h-100 object-fit-cover" alt="Banner">
                                             </a>
@@ -40,6 +40,7 @@
                                                 <p class="card-text text-truncate"><?= htmlspecialchars($description)?></p>
                                             </div>
                                         </div>
+
                                     </div>
                                 </div>
                             </li>

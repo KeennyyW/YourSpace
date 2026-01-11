@@ -307,7 +307,7 @@ function check_list_owner($conn, $list_id, $user_id)
 
 function get_lists_by_query($query) {
 
-    $sql = "SELECT * FROM list_data WHERE title LIKE ? ";
+    $sql = "SELECT list_id FROM list_data WHERE title LIKE ? ";
 
     $stmt = $GLOBALS['connection']->prepare($sql);
 
