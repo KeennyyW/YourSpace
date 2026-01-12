@@ -11,6 +11,7 @@ if (isset($_POST["logout"])) {
 
     session_destroy();
     header("location:home.php");
+    exit();
 }
 
 if (isset($_SESSION['username'])) {
@@ -27,12 +28,15 @@ if (isset($_SESSION['username'])) {
 
             create_list($user_id);
             add_to_list($user_id, $list_name);
+
         }
         header("location:home.php");
+        exit();
     }
     $lists = get_user_lists($user_id);
 
 } else {
+
     $is_logged_in = False;
     $lists = [];
 

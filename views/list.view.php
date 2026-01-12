@@ -4,13 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/index.css">
 
     <style>
         .cardStyle {
             transition: transform 0.2s ease;
         }
+
         .cardStyle:hover {
             transform: scale(1.025);
         }
@@ -23,7 +25,10 @@
         main::before {
             content: "";
             position: absolute;
-            top: 0; right: 0; bottom: 0; left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
             background-image: url('<?= htmlspecialchars($coverPath) ?>');
             background-size: cover;
             background-position: center;
@@ -40,10 +45,11 @@
 <body>
 <?php include "../views/nav.view.php"; ?>
 <main class="container my-5 border border-secondary rounded-3 p-4 shadow">
-    <div class="bg-blur" >
+    <div class="bg-blur">
         <div class="d-flex justify-content-center align-items-center my-4">
             <div class="position-relative overflow-hidden rounded-3" style="width:820px; height:312px;">
-                <img src="<?= htmlspecialchars($coverPath) ?>" alt="cover" class="position-absolute top-50 start-50 translate-middle w-100 h-100 object-fit-cover">
+                <img src="<?= htmlspecialchars($coverPath) ?>" alt="cover"
+                     class="position-absolute top-50 start-50 translate-middle w-100 h-100 object-fit-cover">
             </div>
         </div>
 
@@ -57,7 +63,8 @@
 
                     <div class="text-center mb-4">
                         <?php if ($is_owner): ?>
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#idModal">
                                 Edit Info
                             </button>
                         <?php else: ?>
@@ -86,15 +93,24 @@
                         <div class="col">
                             <div class="card h-100 cardStyle position-relative">
                                 <?php if ($is_owner): ?>
-                                <form action="list.php?id=<?= urlencode($list_id) ?>" method="POST" class="position-absolute top-0 end-0 m-2" style="z-index: 10;">
-                                    <input type="hidden" name="album_id" value="<?= htmlspecialchars($albums['id']) ?>">
-                                    <button type="button" class="btn btn-danger">Remove</button>
-                                </form>
+
+                                    <label for="delete_entry"></label>
+                                    <form action="list.php?id=<?= urlencode($list_id) ?>" method="POST"
+                                          class="position-absolute top-0 end-0 m-2" style="z-index: 10;">
+                                        <input type="hidden" name="album_id"
+                                               value="<?= htmlspecialchars($albums['id']) ?>">
+                                        <button type="submit" class="btn btn-danger" name="delete_entry"
+                                                value="delete_entry">Remove
+                                        </button>
+                                    </form>
+
                                 <?php endif; ?>
                                 <?php if ($albums['id'] === null) : ?>
                                 <?php else : ?>
+
                                 <a href="album.php?id=<?= htmlspecialchars($albums['id']) ?>">
                                     <?php endif; ?>
+
                                     <img src="<?= htmlspecialchars($albums['cover']) ?>" class="card-img-top" alt="...">
                                 </a>
                                 <div class="card-body shadow ">
@@ -110,7 +126,8 @@
                         <div class="col">
                             <div class="card h-100 cardStyle d-flex flex-column justify-content-center align-items-center">
                                 <div class="card-body d-flex flex-column justify-content-center align-items-center">
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                            data-bs-target="#exampleModal">
                                         Add Album
                                     </button>
                                 </div>
@@ -124,11 +141,13 @@
                         <div class="col">
                             <div class="card h-100 cardStyle d-flex flex-column">
                                 <div class="ratio ratio-1x1 w-100">
-                                    <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/eb777e7a-7d3c-487e-865a-fc83920564a1/d7kpm65-437b2b46-06cd-4a86-9041-cc8c3737c6f0.jpg/v1/fit/w_800,h_800,q_70,strp/no_album_art__no_cover___placeholder_picture_by_cmdrobot_d7kpm65-414w-2x.jpg" alt="">
+                                    <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/eb777e7a-7d3c-487e-865a-fc83920564a1/d7kpm65-437b2b46-06cd-4a86-9041-cc8c3737c6f0.jpg/v1/fit/w_800,h_800,q_70,strp/no_album_art__no_cover___placeholder_picture_by_cmdrobot_d7kpm65-414w-2x.jpg"
+                                         alt="">
                                 </div>
 
                                 <div class="card-body d-flex align-items-center justify-content-center">
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                            data-bs-target="#exampleModal">
                                         Add Album
                                     </button>
                                 </div>
@@ -172,19 +191,23 @@
                     <form action="list.php?id=<?= urlencode($list_id) ?>" enctype="multipart/form-data" method="POST">
                         <div>
                             <label for="list-discription" class="col-form-label"></label>
-                            <input type="text" class="form-control" id="list-title" name="list-title" placeholder="List Name" value="<?= htmlspecialchars($list_title) ?>">
+                            <input type="text" class="form-control" id="list-title" name="list-title"
+                                   placeholder="List Name" value="<?= htmlspecialchars($list_title) ?>">
                         </div>
                         <div>
                             <label for="list-discription" class="col-form-label"></label>
-                            <textarea class="form-control" id="list-discription" name="list-discription" placeholder="Description"><?= htmlspecialchars($list_description) ?></textarea>
+                            <textarea class="form-control" id="list-discription" name="list-discription"
+                                      placeholder="Description"><?= htmlspecialchars($list_description) ?></textarea>
                         </div>
                         <div>
                             <label for="list-cover" class="col-form-label">Image Link</label>
-                            <input type="text" class="form-control" id="list-cover" name="list-cover" value="<?= htmlspecialchars($coverPath) ?>">
+                            <input type="text" class="form-control" id="list-cover" name="list-cover"
+                                   value="<?= htmlspecialchars($coverPath) ?>">
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" name="change" class="btn btn-primary" value="change">Save changes</button>
+                            <button type="submit" name="change" class="btn btn-primary" value="change">Save changes
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -204,11 +227,13 @@
                     <form action="list.php?id=<?= urlencode($list_id) ?>" method="POST">
                         <div class="mb-3">
                             <label for="recipient-name" class="col-form-label"></label>
-                            <input type="text" class="form-control" id="album-name1" name="album-name" placeholder="Album Name">
+                            <input type="text" class="form-control" id="album-name1" name="album-name"
+                                   placeholder="Album Name">
                         </div>
                         <div class="mb-3">
                             <label for="message-text" class="col-form-label"></label>
-                            <input type="text" class="form-control" id="artist-name1" name="artist-name" placeholder="Artist Name">
+                            <input type="text" class="form-control" id="artist-name1" name="artist-name"
+                                   placeholder="Artist Name">
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -222,6 +247,8 @@
     </div>
 <?php endif; ?>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
 </html>

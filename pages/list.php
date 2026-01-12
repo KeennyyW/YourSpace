@@ -87,6 +87,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("location:home.php");
         exit();
     }
+
+    if ($is_owner && isset($_POST["delete_entry"])) {
+        $album_id = $_POST['album_id'];
+        if (delete_item($conn, $list_id, $album_id)) {
+            header("Location: list.php?id=$list_id");
+            exit();
+
+        }
+        echo '<script>alert("There was an error")</script>';
+
+    }
+    echo '<script>alert("There was an error")</script>';
 }
 
 $sql = "select album_id from list_albums where list_id = '$list_id'";

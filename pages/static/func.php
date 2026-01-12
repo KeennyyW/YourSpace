@@ -28,6 +28,17 @@ function delete_list($conn, $list_id, $user_id)
 
 }
 
+function delete_item($conn, $list_id, $album_id) {
+    $sql = "DELETE FROM list_albums WHERE list_id = ? AND album_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ii", $list_id, $album_id);
+
+    if ($stmt->execute()) {
+        return true;
+    }
+    return false;
+}
+
 function getIdbyName($albumName, $artistName)
 {
 
