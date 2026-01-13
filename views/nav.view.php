@@ -17,10 +17,12 @@
                 </form>
 
                 <?php if ($is_logged_in): ?>
+
                     <a href="me.php" class="btn btn-primary" role="button">Profile</a>
                     <form action="home.php" method="post" class="m-0">
                         <button type="submit" name="logout" class="btn btn-outline-danger" value="logout">Logout</button>
                     </form>
+
                 <?php else: ?>
                     <a href="login.php" class="btn btn-primary" role="button">Login</a>
                 <?php endif; ?>

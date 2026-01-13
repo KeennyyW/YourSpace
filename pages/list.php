@@ -10,6 +10,10 @@ $list_id = $_GET['id'] ?? null;
 $user_id = $_SESSION['user_id'] ?? null;
 $is_owner = false;
 $is_logged_in = false;
+$likes = fetch_likes($list_id, $conn);
+
+
+
 
 if (isset($_POST["logout"])) {
     session_destroy();

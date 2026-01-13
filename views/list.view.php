@@ -63,15 +63,24 @@
 
                     <div class="text-center mb-4">
                         <?php if ($is_owner): ?>
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                    data-bs-target="#idModal">
-                                Edit Info
-                            </button>
-                        <?php else: ?>
-                            <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
-                                <button type="submit" class="btn btn-primary" name="like" value="like">
-                                    Like List
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#idModal">
+                                    Edit Info
                                 </button>
+                                <span class="btn  disabled">
+                                    <?= htmlspecialchars($likes) ?> Likes
+                                </span>
+                            </div>
+                        <?php else: ?>
+                            <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>" class="d-inline">
+                                <div class="btn-group" role="group">
+                                    <button type="submit" class="btn btn-primary" name="like" value="like">
+                                        Like List
+                                    </button>
+                                    <span class="btn disabled">
+                                        <?= htmlspecialchars($likes) ?>
+                                    </span>
+                                </div>
                             </form>
                         <?php endif; ?>
                     </div>

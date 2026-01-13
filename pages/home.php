@@ -26,9 +26,10 @@ if (isset($_SESSION['username'])) {
         $list_name = $_POST['list-name'];
         if ($list_name) {
 
-            create_list($user_id);
-            add_to_list($user_id, $list_name);
-
+            $new_list_id = create_list($conn, $user_id);
+            if ($new_list_id) {
+                add_to_list($conn, $new_list_id, $list_name);
+            }
         }
         header("location:home.php");
         exit();

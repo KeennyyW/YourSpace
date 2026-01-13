@@ -1,3 +1,4 @@
 
 
 - when deleted an album from the list, all the albums with the same spotify id gets deleted
+- image doesn't resize correctly on the home page

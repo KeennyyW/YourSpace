@@ -71,6 +71,7 @@
                 <h4 class="text-center my-4 text-white">Trending Lists</h4>
 
                 <ul class="list-group list-group-flush">
+                    <?php if (!empty($popular_lists)): ?>
                     <?php foreach ($popular_lists as $popular_list): ?>
                         <?php
 
@@ -104,6 +105,11 @@
                             </div>
                         </li>
                     <?php endforeach; ?>
+                    <?php else: ?>
+                    <li class="list-group-item text-center p-5">
+                        <p class="mb-0">There are no Lists yet.</p>
+                    </li>
+                    <?php endif; ?>
                 </ul>
             </div>
 

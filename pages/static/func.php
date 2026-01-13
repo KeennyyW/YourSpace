@@ -105,32 +105,27 @@ function get_list_data($list_id, $conn) {
     ];
 }
 
-function add_to_list($user_id, $list_name)
+function add_to_list($conn, $list_id, $list_name)
 {
-
-    $sql = "SELECT * FROM `user_to_lists` WHERE `user_id` = '$user_id' ORDER BY `list_id` DESC LIMIT 1";
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-
-    $row = mysqli_fetch_assoc($result);
-    $num = mysqli_num_rows($result);
-    $list_id = $row['list_id'];
     $description = "Here you can write your own description!";
-
     $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
-    $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES ('$banner_image', '$list_name', '$description', '$list_id')";
-    mysqli_query($GLOBALS['connection'], $sql);
-
+    
+    $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES (?, ?, ?, ?)";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sssi", $banner_image, $list_name, $description, $list_id);
+    $stmt->execute();
 }
 
-function create_list($user_id)
+function create_list($conn, $user_id)
 {
-
-    $sql = "INSERT INTO `user_to_lists` ( `user_id`) VALUES ('$user_id')";
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-
-    if ($result) {
-        return True;
+    $sql = "INSERT INTO `user_to_lists` (`user_id`) VALUES (?)";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $user_id);
+    
+    if ($stmt->execute()) {
+        return $stmt->insert_id; // Return the new ID immediately
     }
+    return false;
 }
 
 function get_user_lists($user_id)
@@ -279,6 +274,21 @@ function like($conn, $list_id, $user_id)
 
     header("Location: list.php?id=" . $list_id);
     exit();
+}
+
+
+function fetch_likes($list_id, $conn) {
+    $sql = "SELECT likes FROM user_to_lists WHERE list_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $list_id);
+
+    if ($stmt->execute()) {
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        return $row['likes'] ?? 0;
+    }
+    return 0;
+
 }
 
 function check_list_owner($conn, $list_id, $user_id)
