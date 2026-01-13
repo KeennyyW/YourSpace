@@ -37,8 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $sign_up_check = True;
       }
     }
-
   }
+
   else {
     echo "Passwords must be the same";
   }

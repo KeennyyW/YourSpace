@@ -24,25 +24,17 @@ if (isset($_SESSION['username'])) {
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
 
-    $list_data_array = get_list_data($list_id, $conn);
 
-    $banner_image = $list_data_array[0] ?? null;
-    $title        = $list_data_array[1] ?? "My Album List";
-    $description  = $list_data_array[2] ?? "Description";
-    $list_id      = $list_data_array[3];
-
-    $sql = "INSERT INTO user_album_list (banner_image, title, description) VALUES ('$banner_image', '$title', '$description')";
-    mysqli_query($conn, $sql);
-
-    $list_title = $title;
-    $list_description = $description;
-    $coverPath = $banner_image;
-
-} else {
-    $list_title = "My Album List";
-    $list_description = "Description";
-    $coverPath = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
 }
+
+$list_data_array = get_list_data($list_id, $conn);
+
+$coverPath = $list_data_array[0] ?? null;
+$list_title        = $list_data_array[1] ?? "My Album List";
+$list_description  = $list_data_array[2] ?? "Description";
+$list_id      = $list_data_array[3];
+
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -66,8 +58,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
-
-
         update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
 
         header("Location: list.php?id=$list_id");
@@ -87,7 +77,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit();
             }
         }
-
     }
 
     if (isset($_POST["like"])) {

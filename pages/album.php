@@ -13,11 +13,9 @@ if (isset($_SESSION['username'])) {
 $q = $_GET['id'] ?? $albumId;
 $data = spotify_get("albums/" . urlencode($albumId));
 
-
 $coverUrl = $data['images'][0]['url'];
 $artistName = $data['artists'][0]['name'];
 $albumName = $data['name'];
-
 
 $tracks = [];
 

@@ -19,7 +19,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $num = mysqli_num_rows($result); 
 
 
-
     if ($num > 0) {
 
       $hash = password_hash($password, PASSWORD_DEFAULT);
