@@ -1,6 +1,7 @@
 <?php
 session_start();
 require 'static/func.php';
+require 'static/fileUpload.php';
 $conn = $GLOBALS['connection'];
 
 $is_logged_in = false;
@@ -35,11 +36,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         else {
             $username = $_POST['username'] ?? "$username";
         }
-        $profile_img = $_POST['profile_img'] ?? "$profile_img";
+
+
+        if (isset($_FILES['profile_img'])) {
+
+            $upload_path =  file_upload($_FILES['profile_img']);
+
+            if ($upload_path) {
+                $profile_img = $upload_path;
+            }
+            else {
+                echo '<script>alert("There was an error uploading your image")</script>';
+            }
+        }
 
         update_user_data($username, $profile_img, $user_id);
         get_user_data($user_id);
 
+        header("Location: me.php");
+        exit();
     }
 
     if (isset($_POST["add"])) {

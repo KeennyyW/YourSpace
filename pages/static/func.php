@@ -28,7 +28,8 @@ function delete_list($conn, $list_id, $user_id)
 
 }
 
-function delete_item($conn, $list_id, $album_id) {
+function delete_item($conn, $list_id, $album_id)
+{
     $sql = "DELETE FROM list_albums WHERE list_id = ? AND album_id = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("ii", $list_id, $album_id);
@@ -102,28 +103,6 @@ function get_list_data($list_id, $conn) {
         $row2["profile_img"]  ?? null,
         $row2["user_id"]      ?? null
     ];
-}
-
-function file_upload()
-{
-
-
-    $filetemp = $_FILES['list-cover']['tmp_name'] ?? null;
-
-    if ($filetemp !== null) {
-        $fileSize = filesize(filename: $filetemp);
-        $name = basename($_FILES['list-cover']['name']);
-        $dest = 'uploads/' . $name;
-    } else {
-        $dest = '/uploads/38512bae8523f523943c6baf1509e06b.jpg';
-    }
-
-
-    move_uploaded_file($filetemp, $dest);
-    if ($filetemp === null) {
-        return null;
-    }
-    return $dest;
 }
 
 function add_to_list($user_id, $list_name)

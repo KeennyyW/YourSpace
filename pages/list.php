@@ -3,6 +3,7 @@
 session_start();
 require '../API/spotifyAPI.php';
 require 'static/func.php';
+require 'static/fileUpload.php';
 
 $conn = $GLOBALS['connection'];
 $list_id = $_GET['id'] ?? null;
@@ -49,9 +50,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $list_title = $_POST['list-title'] ?? "List Title";
         $list_description = $_POST['list-discription'] ?? "Description";
-        $banner_image = $_POST['list-cover'];
+
+        $current_list_data = get_list_data($list_id, $conn);
+        $banner_image = $current_list_data[0] ?? null;
+
+        if (isset($_FILES['list_image'])) {
+
+            $upload_path =  file_upload($_FILES['list_image']);
+
+            if ($upload_path) {
+                $banner_image = $upload_path;
+            }
+            else {
+                echo '<script>alert("There was an error uploading your image")</script>';
+            }
+        }
+
+
 
         update_list_data($conn, $list_id, $list_title, $banner_image, $list_description);
+
         header("Location: list.php?id=$list_id");
         exit();
     }

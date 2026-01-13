@@ -199,10 +199,12 @@
                             <textarea class="form-control" id="list-discription" name="list-discription"
                                       placeholder="Description"><?= htmlspecialchars($list_description) ?></textarea>
                         </div>
-                        <div>
-                            <label for="list-cover" class="col-form-label">Image Link</label>
-                            <input type="text" class="form-control" id="list-cover" name="list-cover"
-                                   value="<?= htmlspecialchars($coverPath) ?>">
+                        <div class="mb-3">
+                            <label for="list_image" class="form-label"></label>
+
+                            <input type="file" class="form-control" name="list_image" id="list_image" accept="image/*">
+
+                            <div class="form-text">Supported: JPG, PNG, GIF. Max: 5MB.</div>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

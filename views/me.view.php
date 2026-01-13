@@ -194,10 +194,12 @@
                         <label for="username" class="col-form-label"></label>
                         <input type="text" class="form-control" id="username" name="username" placeholder="Username">
                     </div>
-                    <div>
-                        <label for="profile_img" class="col-form-label"></label>
-                        <input type="text" class="form-control" id="profile_img" name="profile_img"
-                               placeholder="Image Link">
+                    <div class="mb-3">
+                        <label for="profile_img" class="form-label"></label>
+
+                        <input type="file" class="form-control" name="profile_img" id="profile_img" accept="image/*">
+
+                        <div class="form-text">Supported: JPG, PNG, GIF. Max: 5MB.</div>
                     </div>
                     <div class="modal-footer my-4">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
