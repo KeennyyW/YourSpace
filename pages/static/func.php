@@ -320,3 +320,31 @@ function get_lists_by_query($query) {
         return false;
     }
 }
+
+function get_all_lists($conn) {
+    $sql = "SELECT list_id FROM user_to_lists";
+    $stmt = $conn['connection']->prepare($sql);
+
+    $stmt->bind_param();
+
+    if ($stmt->execute()) {
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    } else {
+        return false;
+    }
+}
+
+function get_all_users($conn) {
+    $sql = "SELECT user_id FROM user_to_lists";
+    $stmt = $conn['connection']->prepare($sql);
+
+    $stmt->bind_param();
+
+    if ($stmt->execute()) {
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    } else {
+        return false;
+    }
+}
