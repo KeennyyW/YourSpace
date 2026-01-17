@@ -123,7 +123,7 @@ function create_list($conn, $user_id)
     $stmt->bind_param("i", $user_id);
     
     if ($stmt->execute()) {
-        return $stmt->insert_id; // Return the new ID immediately
+        return $stmt->insert_id;
     }
     return false;
 }

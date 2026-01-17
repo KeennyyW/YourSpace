@@ -1,7 +1,7 @@
 <?php
 
 
-// get token from Spotify
+
 function spotify_get_token() {
     
     static $token = null;
@@ -10,7 +10,7 @@ function spotify_get_token() {
     }
 
     $client_id = 'd6fd94b6d75a4d46b71a10914441fd2b'; // das sind meine API keys sollten nicht public sein
-    $client_secret = '855c697f3ab04c829825536a28b59d7a'; // vorallem der hier
+    $client_secret = '855c697f3ab04c829825536a28b59d7a';
 
     $ch = curl_init('https://accounts.spotify.com/api/token');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -37,7 +37,6 @@ function spotify_get_token() {
     return $token;
 }
 
-// fetch data from Spotify API 
 function spotify_get($endpointWithQuery) {
     
     $token = spotify_get_token();
