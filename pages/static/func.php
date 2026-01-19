@@ -15,16 +15,22 @@ function add_album_to_list($conn, $album_id, $list_id)
     return $result;
 }
 
+
 function delete_list($conn, $list_id)
 {
-    $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
-    mysqli_query($conn, $sql2);
+    $stmt1 = $conn->prepare("DELETE FROM list_albums WHERE list_id = ?");
+    $stmt1->bind_param("i", $list_id);
+    $stmt1->execute();
 
-    $sql1 = "DELETE FROM list_data WHERE list_id = $list_id";
-    mysqli_query($conn, $sql1);
+    $stmt2 = $conn->prepare("DELETE FROM list_data WHERE list_id = ?");
+    $stmt2->bind_param("i", $list_id);
+    $stmt2->execute();
 
-    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id";
-    mysqli_query($conn, $sql);
+    $stmt3 = $conn->prepare("DELETE FROM user_to_lists WHERE list_id = ?");
+    $stmt3->bind_param("i", $list_id);
+    $stmt3->execute();
+
+
 
 }
 
@@ -79,9 +85,12 @@ function getIdbyName($albumName, $artistName)
 
 function update_list_data($conn, $list_id, $title, $banner_image, $description)
 {
-    $sql = "UPDATE list_data SET title = '$title', description = '$description', banner_image = '$banner_image' WHERE list_id = '$list_id'";
+    $sql = "UPDATE list_data SET title = ?, description = ?, banner_image = ? WHERE list_id = ?";
+    $stmt = $conn->prepare($sql);
 
-    mysqli_query($conn, $sql);
+    $stmt->bind_param("sssi", $title, $description, $banner_image, $list_id);
+    $stmt->execute();
+
 }
 
 
@@ -148,7 +157,7 @@ function create_list($conn, $user_id)
     $sql = "INSERT INTO `user_to_lists` (`user_id`) VALUES (?)";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $user_id);
-    
+
     if ($stmt->execute()) {
         return $stmt->insert_id;
     }
@@ -157,30 +166,50 @@ function create_list($conn, $user_id)
 
 function get_user_lists($user_id)
 {
+    $conn = $GLOBALS['connection'];
     $sql = "SELECT GROUP_CONCAT(list_id) AS lists
-                FROM user_to_lists
-                WHERE user_id = '$user_id'";
+            FROM user_to_lists
+            WHERE user_id = ?";
 
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-    $row = mysqli_fetch_assoc($result);
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
     $csv = $row['lists'] ?? '';
+
+    $stmt->close();
+
     return $csv === '' ? [] : explode(',', $csv);
 }
 
 function update_user_data($username, $profile_img, $user_id)
 {
-    $sql = "UPDATE users SET username = '$username', profile_img = '$profile_img' WHERE user_id = '$user_id'";
+    $conn = $GLOBALS['connection'];
 
-    mysqli_query($GLOBALS['connection'], $sql);
+    $sql = "UPDATE users SET username = ?, profile_img = ? WHERE user_id = ?";
+    $stmt = $conn->prepare($sql);
+
+    $stmt->bind_param("ssi", $username, $profile_img, $user_id);
+    $stmt->execute();
 
 }
 
 
 function get_user_data($user_id)
 {
-    $sql = "Select * from users where user_id='$user_id'";
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-    $row = mysqli_fetch_assoc($result);
+    $conn = $GLOBALS['connection'];
+
+    $sql = "SELECT * FROM users WHERE user_id = ?";
+    $stmt = $conn->prepare($sql);
+
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
 
     $_SESSION['username'] = $row['username'];
     $_SESSION['email'] = $row['email'];
@@ -191,15 +220,22 @@ function get_user_data($user_id)
 
 function get_other_user_data($user_id)
 {
-    $sql = "Select * from users where user_id='$user_id'";
-    $result = mysqli_query($GLOBALS['connection'], $sql);
-    return mysqli_fetch_assoc($result);
+    $conn = $GLOBALS['connection'];
+    $sql = "Select * from users where user_id= ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    return $row;
+
 }
 
 
 function friend_check($sender_id, $receiver_id)
 {
-
 
     $sql = "SELECT * FROM friend WHERE (user_id1 = ? AND user_id2 = ?)";
     $stmt = $GLOBALS['connection']->prepare($sql);
@@ -211,7 +247,6 @@ function friend_check($sender_id, $receiver_id)
         return true;
     }
     return false;
-
 
 }
 
@@ -286,17 +321,27 @@ function like($conn, $list_id, $user_id)
         return;
     }
 
-    $sql_check = "SELECT * FROM list_likes WHERE user_id = '$user_id' AND list_id = '$list_id'";
-    $result = mysqli_query($conn, $sql_check);
+    $sql_check = "SELECT * FROM list_likes WHERE user_id = ? AND list_id = ?";
+    $stmt_check = $conn->prepare($sql_check);
+    $stmt_check->bind_param("ii", $user_id, $list_id);
+    $stmt_check->execute();
+    $result = $stmt_check->get_result();
+
 
 
     if (mysqli_num_rows($result) == 0) {
 
-        $sql_insert = "INSERT INTO list_likes (user_id, list_id) VALUES ('$user_id', '$list_id')";
-        mysqli_query($conn, $sql_insert);
+        $sql_insert = "INSERT INTO list_likes (user_id, list_id) VALUES (?, ?)";
+        $stmt_insert = $conn->prepare($sql_insert);
+        $stmt_insert->bind_param("ii",$user_id, $list_id);
+        $stmt_insert->execute();
 
-        $sql_update = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = '$list_id'";
-        mysqli_query($conn, $sql_update);
+
+        $sql_update = "UPDATE user_to_lists SET likes = likes + 1 WHERE list_id = ?";
+        $stmt_update = $conn->prepare($sql_update);
+        $stmt_update->bind_param("i", $list_id);
+        $stmt_update->execute();
+
     }
 
     header("Location: list.php?id=" . $list_id);
@@ -320,9 +365,13 @@ function fetch_likes($list_id, $conn) {
 
 function check_list_owner($conn, $list_id, $user_id)
 {
-    $sql = "SELECT user_id FROM user_to_lists WHERE list_id = '$list_id'";
-    $result = mysqli_query($conn, $sql);
-    $row = mysqli_fetch_assoc($result);
+    $sql = "SELECT user_id FROM user_to_lists WHERE list_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $list_id);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
 
     if ($row && $row['user_id'] == $user_id) {
         return true;
