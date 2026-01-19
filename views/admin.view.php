@@ -15,14 +15,13 @@
 
         <section class="col-12 col-lg-6 mt-4 mt-lg-0">
             <div class="card w-100">
-                <h4 class="text-center my-4 text-white">All lists <?= htmlspecialchars($searchTerm) ?></h4>
+                <h4 class="text-center my-4 text-white">All lists</h4>
 
                 <ul class="list-group list-group-flush">
                     <?php if (!empty($lists)): ?>
-                        <?php foreach ($lists as $row): ?>
+                        <?php foreach ($lists as $list_id): ?>
                             <?php
 
-                            $list_id = $row['list_id'];
                             $data = get_list_data($list_id, $conn);
                             $banner_image = $data[0] ?? "https://path-to-error-img.png";
                             $title = $data[1] ?? "Untitled";
@@ -43,18 +42,28 @@
                                         </div>
                                         <div class="col-8">
                                             <div class="card-body">
-                                                <h5 class="card-title"><a href="list.php?id=<?= htmlspecialchars($list_id) ?>"
-                                                                          class="text-decoration-none link-light"><?= htmlspecialchars($title) ?></a>
+                                                <h5 class="card-title"><a
+                                                            href="list.php?id=<?= htmlspecialchars($list_id) ?>"
+                                                            class="text-decoration-none link-light"><?= htmlspecialchars($title) ?></a>
                                                 </h5>
                                                 <p class="card-text text-truncate"><?= htmlspecialchars($description) ?></p>
                                                 <p class="card-text text-truncate"><a
-                                                        href="user.php?id=<?= htmlspecialchars($user_id) ?>">
-                                                        Made by: <?= htmlspecialchars($username) ?> </a></p>
+                                                            href="user.php?id=<?= htmlspecialchars($user_id) ?>">Made by: <?= htmlspecialchars($username) ?> </a></p>
+
                                             </div>
                                         </div>
                                     </div>
+
+                                </div>
+                                <div class="d-flex justify-content-center pb-3">
+                                    <form method="POST" action="list.php?id=<?= urlencode($list_id) ?>">
+                                        <button type="submit" class="btn btn-danger btn-sm px-4" name="delete" value="delete">
+                                            Delete List
+                                        </button>
+                                    </form>
                                 </div>
                             </li>
+
                         <?php endforeach; ?>
                     <?php else: ?>
                         <li class="list-group-item text-center p-5">
@@ -66,7 +75,51 @@
 
         </section>
 
+        <section class="col-12 col-lg-6 mt-4 mt-lg-0">
+            <div class="card w-100">
+                <h4 class="text-center my-4 text-white">All Users</h4>
+
+                <ul class="list-group list-group-flush">
+                    <?php if (!empty($users)): ?>
+                        <?php foreach ($users as $user):
+                            $userdata = get_other_user_data($user);
+                            if ($userdata) {
+                                $username = $userdata['username'];
+                                $profile_img = $userdata['profile_img'];
+                            }
+                            ?>
+
+                            <a href="user.php?id=<?= htmlspecialchars($user) ?>" style="all: unset; cursor: pointer; display: inline-block;">
+                                <div class="card border-0 bg-body-tertiary ">
+                                    <div class="card-body d-flex align-items-center p-2">
+                                        <img src="<?= htmlspecialchars($profile_img) ?>" class="rounded-circle me-3" width="45"
+                                             height="45">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 small fw-bold"><?= htmlspecialchars($username) ?></h6>
+                                        </div>
+                                        <div class="d-flex justify-content-center">
+                                            <form method="POST" action="admin.php">
+                                                <input type="hidden" name="target_user_id" value="<?= htmlspecialchars($user) ?>">
+                                                <button type="submit" class="btn btn-danger btn-sm px-2" name="action" value="delete_user">
+                                                    Delete User
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="d-flex align-items-center justify-content-center h-100"> There are no users</p>
+                    <?php endif; ?>
+                </ul>
+            </div>
+
+        </section>
+
     </div>
+
 
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">

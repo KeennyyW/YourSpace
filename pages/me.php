@@ -24,9 +24,6 @@ if (fetch_friends($user_id)) {
 }
 
 
-
-
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (isset($_POST["change"])) {

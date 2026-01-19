@@ -23,7 +23,9 @@ if (isset($_POST["logout"])) {
 if (isset($_SESSION['username'])) {
 
     $is_logged_in = True;
-    $is_owner = check_list_owner($conn, $list_id, $user_id);
+    if (check_list_owner($conn, $list_id, $user_id)|| $_SESSION['username'] == "admin") {
+        $is_owner = true;
+    }
 
     $username = $_SESSION["username"];
     $email = $_SESSION["email"];
@@ -94,7 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if ($is_owner && isset($_POST["delete"])) {
-        delete_list($conn, $list_id, $user_id);
+        delete_list($conn, $list_id);
         header("location:home.php");
         exit();
     }

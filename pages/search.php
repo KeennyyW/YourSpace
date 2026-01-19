@@ -13,7 +13,4 @@ if (isset($_SESSION['username'])) {
 }
 
 
-
-
-
 include "../views/search.view.php";

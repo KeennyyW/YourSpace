@@ -2,7 +2,9 @@
     <div class="container-fluid">
         <a href="home.php" class="navbar-brand btn btn-outline-primary border-0">Home</a>
 
-
+        <?php if (($_SESSION['username'] ?? '') == "admin"): ?>
+            <a href="admin.php" class="navbar-brand btn btn-outline-primary border-0">Admin</a>
+        <?php endif; ?>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
             <span class="navbar-toggler-icon"></span>
         </button>

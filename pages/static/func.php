@@ -15,7 +15,7 @@ function add_album_to_list($conn, $album_id, $list_id)
     return $result;
 }
 
-function delete_list($conn, $list_id, $user_id)
+function delete_list($conn, $list_id)
 {
     $sql2 = "DELETE FROM list_albums WHERE list_id = $list_id";
     mysqli_query($conn, $sql2);
@@ -23,8 +23,35 @@ function delete_list($conn, $list_id, $user_id)
     $sql1 = "DELETE FROM list_data WHERE list_id = $list_id";
     mysqli_query($conn, $sql1);
 
-    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id AND user_id = $user_id";
+    $sql = "DELETE FROM user_to_lists WHERE list_id = $list_id";
     mysqli_query($conn, $sql);
+
+}
+
+function delete_user($conn, $user_id) {
+
+    // delete lists
+    $user_lists = get_user_list_ids($user_id, $conn);
+    foreach ($user_lists as $list_id) {
+        delete_list($conn, $list_id);
+    }
+
+    // delete likes
+    $stmt1 = $conn->prepare("DELETE FROM list_likes WHERE user_id = ?");
+    $stmt1->bind_param("i", $user_id);
+    $stmt1->execute();
+
+
+    // delete friends
+    $stmt3 = $conn->prepare("DELETE FROM friend_request WHERE user1 = ? OR user2 = ?");
+    $stmt3->bind_param("ii", $user_id, $user_id);
+    $stmt3->execute();
+
+    // delete user
+    $stmt4 = $conn->prepare("DELETE FROM users WHERE user_id = ?");
+    $stmt4->bind_param("i", $user_id);
+
+    return $stmt4->execute();
 
 }
 
@@ -108,7 +135,7 @@ function get_list_data($list_id, $conn) {
 function add_to_list($conn, $list_id, $list_name)
 {
     $description = "Here you can write your own description!";
-    $banner_image = "https://i.pinimg.com/1200x/82/b8/d8/82b8d8e52c888bfcbd675439351561ae.jpg";
+    $banner_image = "https://picsum.photos/200/800.jpg";
     
     $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES (?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
@@ -322,29 +349,22 @@ function get_lists_by_query($query) {
 }
 
 function get_all_lists($conn) {
-    $sql = "SELECT list_id FROM user_to_lists";
-    $stmt = $conn['connection']->prepare($sql);
+    $sql = "SELECT GROUP_CONCAT(list_id) AS lists FROM user_to_lists";
 
-    $stmt->bind_param();
 
-    if ($stmt->execute()) {
-        $result = $stmt->get_result();
-        return $result->fetch_all(MYSQLI_ASSOC);
-    } else {
-        return false;
-    }
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+    $csv = $row['lists'] ?? '';
+    return $csv === '' ? [] : explode(',', $csv);
 }
 
 function get_all_users($conn) {
-    $sql = "SELECT user_id FROM user_to_lists";
-    $stmt = $conn['connection']->prepare($sql);
+    $sql = "SELECT GROUP_CONCAT(DISTINCT user_id) AS all_users FROM user_to_lists";
 
-    $stmt->bind_param();
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+    $csv = $row['all_users'] ?? '';
 
-    if ($stmt->execute()) {
-        $result = $stmt->get_result();
-        return $result->fetch_all(MYSQLI_ASSOC);
-    } else {
-        return false;
-    }
+    return $csv === '' ? [] : explode(',', $csv);
+
 }

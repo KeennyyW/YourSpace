@@ -106,11 +106,6 @@
                                          height="45">
                                     <div class="flex-grow-1">
                                         <h6 class="mb-0 small fw-bold"><?= htmlspecialchars($username) ?></h6>
-                                        <div class="d-flex align-items-center">
-                                        <span class="bg-success rounded-circle me-1"
-                                              style="width: 8px; height: 8px;"></span>
-                                            <small class="text-muted" style="font-size: 0.7rem;">Online</small>
-                                        </div>
                                     </div>
                                 </div>
                             </div>

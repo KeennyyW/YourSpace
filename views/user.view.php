@@ -40,10 +40,10 @@
                             Something went wrong!
                         </div>
                     <?php endif; ?>
-                    <?php if (isset($_SESSION['toast_msg']) === true) : ?>
+                    <?php if (isset($_SESSION['msg']) === true) : ?>
                         <div class="alert alert-success mt-3 text-center" role="alert">
-                            <?= $_SESSION['toast_msg']; ?>
-                            <?php unset($_SESSION['toast_msg']); ?>
+                            <?= $_SESSION['msg']; ?>
+                            <?php unset($_SESSION['msg']); ?>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -51,7 +51,7 @@
         </div>
 
         <div class="col-lg-8">
-            <h4 class="border-bottom pb-2 mb-4">Your Lists</h4>
+            <h4 class="border-bottom pb-2 mb-4"><?= htmlspecialchars($username)?>'s Lists</h4>
             <div class="row row-cols-1 g-3">
                 <?php if (!empty($lists)): ?>
                     <?php foreach ($lists as $list_id):
@@ -88,13 +88,6 @@
                         </div>
                     </div>
                 <?php endif; ?>
-                <li class="list-group-item d-flex justify-content-center">
-                    <div class="card mb-3 my-4 d-flex justify-content-center" style="max-width: 540px;">
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                            Add List
-                        </button>
-                    </div>
-                </li>
             </div>
         </div>
     </div>

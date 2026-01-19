@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST["add"])) {
         if ($logged_user_id && $page_user_id && add_friend($logged_user_id, $page_user_id)) {
 
-            $_SESSION['toast_msg'] = "Successfully added as friend!";
+            $_SESSION['msg'] = "Successfully added as friend!";
             header("location: user.php?id=$page_user_id");
             exit();
 
@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST["remove"])) {
         if ($logged_user_id && $page_user_id && remove_friend($logged_user_id, $page_user_id)) {
 
-            $_SESSION['toast_msg'] = "Successfully removed friend!";
+            $_SESSION['msg'] = "Successfully removed friend!";
             header("location: user.php?id=$page_user_id");
             exit();
 
