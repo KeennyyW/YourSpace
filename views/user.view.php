@@ -18,7 +18,7 @@
                 <div class="card-body text-center d-flex flex-column align-items-center justify-content-center py-4">
                     <img src="<?= htmlspecialchars($profile_img) ?>" alt="User Profile" class="rounded-circle profile-img mb-3 border border-3 border-primary" style="width: 140px; height: 140px; object-fit: cover;">
                     <h3 class="card-title mb-1"><?= htmlspecialchars($username) ?></h3>
-                    <div class="social-icons mb-4">
+                    <div class="mb-4">
                         <a href="#" class="me-3 link-light fs-5"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>

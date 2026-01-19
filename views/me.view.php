@@ -20,7 +20,7 @@
                          style="width: 140px; height: 140px; object-fit: cover;">
                     <h3 class="card-title mb-1"><?= htmlspecialchars($username) ?></h3>
                     <p class="text-muted small mb-3">Email: <?= htmlspecialchars($email) ?> </p>
-                    <div class="social-icons mb-4">
+                    <div class=" mb-4">
                         <a href="#" class="me-3 link-light fs-5"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="link-light fs-5"><i class="bi bi-instagram"></i></a>
                     </div>

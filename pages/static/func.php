@@ -135,7 +135,7 @@ function get_list_data($list_id, $conn) {
 function add_to_list($conn, $list_id, $list_name)
 {
     $description = "Here you can write your own description!";
-    $banner_image = "https://picsum.photos/200/800.jpg";
+    $banner_image = "https://picsum.photos/800/300.jpg";
     
     $sql = "INSERT INTO `list_data` (`banner_image`,`title`,`description`,`list_id`) VALUES (?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
