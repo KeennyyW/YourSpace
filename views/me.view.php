@@ -58,8 +58,6 @@
                                                    class="text-decoration-none link-light stretched-link"><?= htmlspecialchars($title) ?></a>
                                             </h5>
                                             <p class="card-text text-truncate-2 small text-secondary"><?= htmlspecialchars($description) ?></p>
-                                            <p class="card-text mt-auto"><small class="text-body-secondary">Last updated
-                                                    3 mins ago</small></p>
                                         </div>
                                     </div>
                                 </div>
