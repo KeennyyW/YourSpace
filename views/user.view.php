@@ -84,7 +84,7 @@
                 <?php else: ?>
                     <div class="col">
                         <div class="card card-body text-center py-5 border-dashed">
-                            <p class="text-muted mb-0">You haven't created any lists yet.</p>
+                            <p class="text-muted mb-0">They haven't created any lists yet.</p>
                         </div>
                     </div>
                 <?php endif; ?>
