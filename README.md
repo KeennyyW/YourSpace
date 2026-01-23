@@ -1,6 +1,6 @@
 # YourSpace
 
-A minimal, social networking music platform built with stock PHP. 
+A minimal, social networking music platform built with stock PHP for a university project. 
 
 ---
 
