@@ -30,7 +30,7 @@ A minimal, social networking music platform built with stock PHP.
 Clone the repository and ensure you are running **PHP 8.0+** and **MySQL** in an enviroment like XAMPP.
 
 ### 2. Database
-Create a database named `yourspace` and import `database/yourspace.sql`.
+Create a database named `yourspace` and import `/yourspace.sql`.
 
 ### 3. Configuration
 Paste your Spotify API Credentials inside `spotifyAPI.php`
