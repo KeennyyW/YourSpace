@@ -1,20 +1,25 @@
 <?php
 
-
-
 function spotify_get_token() {
-    
-    static $token = null;
-    if ($token !== null) {
-        return $token;
+    $cache_file = __DIR__ . '/token_cache.json';
+
+
+    if (file_exists($cache_file)) {
+        $cache = json_decode(file_get_contents($cache_file), true);
+
+
+        if (isset($cache['access_token']) && isset($cache['expires_at']) && $cache['expires_at'] > time()) {
+            return $cache['access_token'];
+        }
     }
 
-    $client_id = 'd6fd94b6d75a4d46b71a10914441fd2b'; // das sind meine API keys sollten nicht public sein
-    $client_secret = '855c697f3ab04c829825536a28b59d7a';
+    $client_id = ''; // Replace with your client ID
+    $client_secret = ''; // Replace with your client secret
 
     $ch = curl_init('https://accounts.spotify.com/api/token');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POST, true);   
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
 
     $authHeader = 'Authorization: Basic ' . base64_encode($client_id . ':' . $client_secret);
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
@@ -25,33 +30,47 @@ function spotify_get_token() {
     curl_setopt($ch, CURLOPT_POSTFIELDS, 'grant_type=client_credentials');
 
     $response = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
 
     $data = json_decode($response, true);
 
-    if (!isset($data['access_token'])) {
-        die('Could not get token from Spotify');
+    if ($http_code !== 200 || !isset($data['access_token'])) {
+
+        return null;
     }
 
-    $token = $data['access_token'];
-    return $token;
+
+    $data['expires_at'] = time() + ($data['expires_in'] ?? 3600) - 60;
+    file_put_contents($cache_file, json_encode($data));
+
+    return $data['access_token'];
 }
 
+
 function spotify_get($endpointWithQuery) {
-    
     $token = spotify_get_token();
+
+    if (!$token) {
+        return ['error' => 'Could not authenticate with Spotify'];
+    }
 
     $url = "https://api.spotify.com/v1/" . $endpointWithQuery;
 
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         "Authorization: Bearer {$token}"
     ]);
 
     $res = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+
+    if ($http_code !== 200) {
+        return ['error' => "API returned status code $http_code"];
+    }
 
     return json_decode($res, true);
 }
-

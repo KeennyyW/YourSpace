@@ -1,16 +1,15 @@
 <?php
 session_start();
-require 'static/func.php';
+require 'pages/static/func.php';
 
 $conn = $GLOBALS['connection'];
-
 
 $popular_lists = popular_lists();
 
 if (isset($_POST["logout"])) {
 
     session_destroy();
-    header("location:home.php");
+    header("location:/YourSpace/index.php");
     exit();
 }
 
@@ -31,7 +30,7 @@ if (isset($_SESSION['username'])) {
                 add_to_list($conn, $new_list_id, $list_name);
             }
         }
-        header("location:home.php");
+        header("location:/YourSpace/index.php");
         exit();
     }
     $lists = get_user_lists($user_id);
@@ -43,5 +42,5 @@ if (isset($_SESSION['username'])) {
 
 }
 
-include "../views/home.view.php";
+include "views/home.view.php";
 ?>

@@ -1,64 +1,63 @@
-
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Signup</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  </head>
+</head>
 
-  <body class="d-flex flex-column align-items-center justify-content-center min-vh-100 bg-body text-body">
+<body class="d-flex flex-column align-items-center justify-content-center min-vh-100 bg-body text-body">
 
 
-    <div class="container" style="max-width: 400px;">
-      <div class="text-center mb-5">
+<div class="container" style="max-width: 400px;">
+    <div class="text-center mb-5">
         <img src="https://cdn.worldvectorlogo.com/logos/myspace.svg"
              alt="YourSpace Logo"
              class="img-fluid mb-2"
              style="width: 80px; height: 80px;">
         <h1 class="text-white fw-bold">YourSpace</h1>
-      </div>
+    </div>
 
 
 
     <div class="container" style="max-width: 400px;">
-      <form method="POST" action="signup.php" class="bg-body p-4 rounded-3 border border-secondary">
-        <div class="mb-3">
-          <input type="text" class="form-control rounded" id="username" name="username" placeholder="Username">
-        </div>
+        <form method="POST" action="/YourSpace/pages/signup.php" class="bg-body p-4 rounded-3 border border-secondary">
+            <div class="mb-3">
+                <input type="text" class="form-control rounded" id="username" name="username" placeholder="Username">
+            </div>
 
-        <div class="mb-3">
-          <input type="email" class="form-control rounded" id="email" name="email" placeholder="Email">
-        </div>
+            <div class="mb-3">
+                <input type="email" class="form-control rounded" id="email" name="email" placeholder="Email">
+            </div>
 
-        <div class="mb-3">
-          <input type="password" class="form-control rounded" id="password1" name="password1" placeholder="Password">
-        </div>
+            <div class="mb-3">
+                <input type="password" class="form-control rounded" id="password1" name="password1" placeholder="Password">
+            </div>
 
-        <div class="mb-4">
-          <input type="password" class="form-control rounded" id="password2" name="password2" placeholder="Repeat Password">
-        </div>
+            <div class="mb-4">
+                <input type="password" class="form-control rounded" id="password2" name="password2" placeholder="Repeat Password">
+            </div>
 
-        <button type="submit" class="btn btn-primary w-100 fw-bold mb-3">Register</button>
+            <button type="submit" class="btn btn-primary w-100 fw-bold mb-3">Register</button>
 
-        <p class="text-center text-secondary small mb-0">
-          Already have an account?
-          <a href="login.php" class="text-primary text-decoration-none">Log In</a>
-        </p>
-      </form>
+            <p class="text-center text-secondary small mb-0">
+                Already have an account?
+                <a href="/YourSpace/pages/login.php" class="text-primary text-decoration-none">Log In</a>
+            </p>
+        </form>
 
     </div>
 
     <?php if ($sign_up_check === True) : ?>
-    <div class="alert alert-success my-4" role="alert">
-      Account was created!
-    </div>
+        <div class="alert alert-success my-4" role="alert">
+            Account was created!
+        </div>
     <?php else : ?>
-    
+
     <?php endif; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  </body>
+</body>
 </html>

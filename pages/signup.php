@@ -1,4 +1,3 @@
-
 <?php
 require 'static/func.php';
 
@@ -16,8 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $sql = "Select * from users where username='$username'";
 
   $result = mysqli_query($conn, $sql);
-  
-  $num = mysqli_num_rows($result); 
+
+  $num = mysqli_num_rows($result);
 
 
   if ($password1 == $password2) {

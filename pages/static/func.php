@@ -1,5 +1,5 @@
 <?php
-require '../DB/db_connect.php';
+require __DIR__ . '/../../DB/db_connect.php';
 $conn = $GLOBALS['connection'];
 
 function add_album_to_list($conn, $album_id, $list_id)
@@ -129,9 +129,14 @@ function get_list_data($list_id, $conn) {
     $result2 = $stmt2->get_result();
     $row2 = $result2->fetch_assoc();
 
+    // Fix Image Path: If it's a local image (starts with static/), prepend the project path
+    $banner = $row1["banner_image"] ?? null;
+    if ($banner && strpos($banner, 'static/') === 0) {
+        $banner = '/yourspace/pages/' . $banner;
+    }
 
     return [
-        $row1["banner_image"] ?? null,
+        $banner,
         $row1["title"]        ?? null,
         $row1["description"]  ?? null,
         $row1["list_id"]      ?? null,
@@ -214,7 +219,12 @@ function get_user_data($user_id)
     $_SESSION['username'] = $row['username'];
     $_SESSION['email'] = $row['email'];
     $_SESSION['user_id'] = $user_id;
-    $_SESSION['profile_img'] = $row['profile_img'] ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
+    
+    $img = $row['profile_img'] ?? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnSSxXHLqu5lsHYkFlZkvXuo2ZamNvdqLiCg&s";
+    if ($img && strpos($img, 'static/') === 0) {
+        $img = '/yourspace/pages/' . $img;
+    }
+    $_SESSION['profile_img'] = $img;
 
 }
 
@@ -228,6 +238,10 @@ function get_other_user_data($user_id)
 
     $result = $stmt->get_result();
     $row = $result->fetch_assoc();
+
+    if (isset($row['profile_img']) && strpos($row['profile_img'], 'static/') === 0) {
+        $row['profile_img'] = '/yourspace/pages/' . $row['profile_img'];
+    }
 
     return $row;
 

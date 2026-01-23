@@ -97,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($is_owner && isset($_POST["delete"])) {
         delete_list($conn, $list_id);
-        header("location:home.php");
+        header("location:../index.php");
         exit();
     }
 

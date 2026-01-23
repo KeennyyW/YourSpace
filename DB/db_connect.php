@@ -7,7 +7,7 @@ function connect_local() {
   $password = "";
   $database = "yourspace";
 
-  
+
   $conn = mysqli_connect($servername, $username, $password, $database);
 
 
@@ -19,19 +19,4 @@ function connect_local() {
   return $conn;
 }
 
-
-// function connect_host() {
-
-//     $host = 'sql305.infinityfree.com';
-//     $user = 'if0_40340051';
-//     $pass = '9qyIH8BaHIZ6'; 
-//     $db   = 'if0_40340051_yourspace_db';
-
-//     $conn = new mysqli($host, $user, $pass, $db);
-//     if ($conn->connect_error) die('Connect failed: ' . $conn->connect_error);
-//     echo "Connected.";
-
-//     return $conn;
-
-// }
 

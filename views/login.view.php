@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
 <head>
@@ -24,7 +23,7 @@
 
 
     <div class="container" style="max-width: 400px;">
-        <form method="POST" action="login.php" class="bg-body p-4 rounded-3 border border-secondary">
+        <form method="POST" action="/YourSpace/pages/login.php" class="bg-body p-4 rounded-3 border border-secondary">
 
             <div class="mb-3">
                 <input type="text" class="form-control rounded" id="username" name="username" placeholder="Username">
@@ -38,7 +37,7 @@
 
             <p class="text-center text-secondary small mb-0">
                 Dont have an account?
-                <a href="signup.php" class="text-primary text-decoration-none">Sign Up</a>
+                <a href="/YourSpace/pages/signup.php" class="text-primary text-decoration-none">Sign Up</a>
             </p>
         </form>
     </div>
