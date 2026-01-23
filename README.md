@@ -7,7 +7,7 @@ A minimal, social networking music platform built with stock PHP for a universit
 ## Features
 
 * **Authentication**: Secure user registration and login.
-* **Profiles**: Customizable bios and avatar management.
+* **Profiles**: Customizable Lists and Profile management.
 * **Trending Feed**: Lists filterd by likes.
 * **Security**: Protection against SQL injection and XSS.
 * **Responsive**: Built for mobile and desktop browsers.
